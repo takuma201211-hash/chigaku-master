@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="ja" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地学マスター演習：気象・日本の四季・地球環境</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.5); border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <!-- ヘッダー -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="confirmAndNavigate('home')">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white font-bold shadow-md">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight">地学マスター演習</h1>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">気象・日本の天気・地球環境 全162問</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="confirmAndNavigate('home')" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                    ホーム
+                </button>
+                <button onclick="confirmAndNavigate('review')" id="header-review-btn" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/60 transition flex items-center gap-1.5">
+                    <span>要復習</span>
+                    <span id="review-badge" class="px-1.5 py-0.2 text-xs font-bold bg-amber-500 text-white rounded-full">0</span>
+                </button>
+                <button onclick="toggleDarkMode()" aria-label="ダークモード切替" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition">
+                    <svg id="sun-icon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <svg id="moon-icon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ==================== ホーム画面 ==================== -->
+        <div id="home-view" class="fade-in space-y-8">
+            
+            <!-- ステータス＆模擬試験バナー -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="md:col-span-2 bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl p-6 text-white shadow-lg flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 bg-white/20 rounded-full text-xs font-semibold mb-3">定期考査・実力テスト完全対応</span>
+                        <h2 class="text-xl sm:text-2xl font-bold mb-2">実力テスト・ランダム演習モード</h2>
+                        <p class="text-blue-100 text-sm mb-4 leading-relaxed">
+                            全単元（一般問題＋応用問題 計162問）から出題数を変更して挑戦できます。完全ランダム出題も対応！
+                        </p>
+                    </div>
+
+                    <!-- 出題数設定およびテスト開始ボタン群 -->
+                    <div class="space-y-3 pt-2 border-t border-white/20">
+                        <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
+                            <label class="font-semibold flex items-center gap-1.5">
+                                <span>出題数設定:</span>
+                                <select id="exam-count-select" class="px-2.5 py-1 rounded-lg bg-white/20 text-white border border-white/30 font-bold focus:outline-none">
+                                    <option value="10" class="text-slate-800">10問</option>
+                                    <option value="20" selected class="text-slate-800">20問</option>
+                                    <option value="30" class="text-slate-800">30問</option>
+                                    <option value="50" class="text-slate-800">50問</option>
+                                    <option value="all" class="text-slate-800">全問</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <button onclick="startMockExam('all')" class="px-4 py-2.5 bg-white text-blue-700 font-bold text-xs sm:text-sm rounded-xl shadow hover:bg-blue-50 transition">
+                                総合模擬試験を開始
+                            </button>
+                            <button onclick="startMockExam('applied')" class="px-4 py-2.5 bg-blue-800/60 text-white border border-blue-400/40 font-semibold text-xs sm:text-sm rounded-xl hover:bg-blue-800 transition">
+                                応用力集中テストを開始
+                            </button>
+                            <button onclick="startRandomAllQuiz()" class="px-4 py-2.5 bg-indigo-900 text-white font-semibold text-xs sm:text-sm rounded-xl shadow border border-indigo-400/50 hover:bg-indigo-950 transition flex items-center gap-1.5">
+                                <span>🔀 すべての問題からランダム出題</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 学習進捗カード -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-slate-700 dark:text-slate-200 text-sm">全体の学習進捗</h3>
+                            <button onclick="resetProgress()" class="text-xs text-slate-400 hover:text-rose-500 transition">リセット</button>
+                        </div>
+                        <div class="flex items-baseline gap-2 my-2">
+                            <span id="total-mastered" class="text-3xl font-extrabold text-blue-600 dark:text-blue-400">0</span>
+                            <span class="text-sm text-slate-500 dark:text-slate-400">/ <span id="total-questions-count">162</span> 問正解済</span>
+                        </div>
+                        <div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2.5 mb-3 overflow-hidden">
+                            <div id="overall-progress-bar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 dark:border-slate-700 flex justify-between text-xs text-slate-500 dark:text-slate-400">
+                        <span>一般問題: 102問</span>
+                        <span>応用問題: 60問</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 一般問題カテゴリ一覧 -->
+            <section>
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-lg font-bold flex items-center gap-2">
+                            <span class="w-2 h-6 bg-blue-600 rounded-full"></span>
+                            一般問題（単元別・基礎〜標準 全102問）
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">プリント10枚の内容を徹底網羅する大ボリュームの基礎問題群です</p>
+                    </div>
+                    <button onclick="startCategoryQuiz('general_all')" class="text-xs sm:text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+                        一般問題をすべて演習 →
+                    </button>
+                </div>
+
+                <div id="general-categories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- JSで動的生成 -->
+                </div>
+            </section>
+
+            <!-- 応用問題カテゴリ（独立セクション） -->
+            <section>
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-lg font-bold flex items-center gap-2">
+                            <span class="w-2 h-6 bg-indigo-600 rounded-full"></span>
+                            応用問題カテゴリ（思考・計算・資料読解 全60問）
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">天気図の読み取り、前線通過の変化、フェーン現象や気温・湿度計算、環境問題の複合考察</p>
+                    </div>
+                </div>
+
+                <div id="applied-categories-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- JSで動的生成 -->
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== クイズ演習画面 ==================== -->
+        <div id="quiz-view" class="hidden fade-in max-w-3xl mx-auto">
+            <!-- トップナビゲーション -->
+            <div class="flex items-center justify-between mb-4">
+                <button onclick="confirmAndNavigate('home')" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    カテゴリ一覧へ戻る
+                </button>
+                <div class="flex items-center gap-3">
+                    <span id="quiz-mode-badge" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200"></span>
+                    <span class="text-sm font-bold text-slate-700 dark:text-slate-200">
+                        <span id="current-q-num">1</span> / <span id="total-q-num">10</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- 進捗バー -->
+            <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2 mb-6 overflow-hidden">
+                <div id="quiz-progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 10%"></div>
+            </div>
+
+            <!-- 問題カード -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-6 sm:p-8">
+                <!-- 問題メタ情報 -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-2">
+                        <span id="q-category-tag" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300"></span>
+                        <span id="q-type-tag" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300"></span>
+                    </div>
+                    <button onclick="toggleBookmarkCurrent()" id="bookmark-btn" class="text-xs font-medium px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-600 hover:bg-amber-50 dark:hover:bg-amber-900/30 transition flex items-center gap-1">
+                        <span id="bookmark-icon">☆</span>
+                        <span>復習リストに追加</span>
+                    </button>
+                </div>
+
+                <!-- 問題文 -->
+                <div id="q-text" class="text-base sm:text-lg font-bold leading-relaxed mb-5 text-slate-800 dark:text-slate-100"></div>
+
+                <!-- SVG図表エリア（天気記号・天気図模式図など） -->
+                <div id="q-visual-container" class="hidden my-5 flex justify-center">
+                    <div id="q-visual" class="p-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col items-center"></div>
+                </div>
+
+                <!-- 回答エリア（形式別） -->
+                <div id="answer-area" class="space-y-3 mt-4">
+                    <!-- JSで動的挿入 -->
+                </div>
+
+                <!-- 判定・解説エリア -->
+                <div id="feedback-area" class="hidden mt-6 pt-6 border-t border-slate-200 dark:border-slate-700 fade-in">
+                    <div id="feedback-banner" class="p-4 rounded-xl mb-4 flex items-start gap-3">
+                        <div id="feedback-icon" class="text-xl font-bold mt-0.5"></div>
+                        <div>
+                            <h4 id="feedback-title" class="font-bold text-base"></h4>
+                            <p id="feedback-correct-answer" class="text-sm mt-1 font-semibold"></p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 dark:bg-slate-900/70 rounded-xl p-4 border border-slate-200 dark:border-slate-700">
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 block mb-1">解説・ポイント</span>
+                        <p id="feedback-explanation" class="text-sm leading-relaxed text-slate-700 dark:text-slate-300"></p>
+                    </div>
+
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="nextQuestion()" id="next-btn" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl shadow-md transition flex items-center gap-2">
+                            <span>次の問題へ</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 結果画面 ==================== -->
+        <div id="result-view" class="hidden fade-in max-w-2xl mx-auto">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-md border border-slate-200 dark:border-slate-700 p-8 text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 flex items-center justify-center text-3xl font-bold">
+                    ✓
+                </div>
+                <h2 class="text-2xl font-bold mb-1">演習完了！</h2>
+                <p id="result-subtitle" class="text-sm text-slate-500 dark:text-slate-400 mb-6"></p>
+
+                <div class="bg-slate-50 dark:bg-slate-900/60 rounded-2xl p-6 mb-6 border border-slate-200 dark:border-slate-700">
+                    <div class="text-sm text-slate-500 dark:text-slate-400 mb-1">正答率・スコア</div>
+                    <div class="text-4xl font-extrabold text-blue-600 dark:text-blue-400">
+                        <span id="result-score">0</span> <span class="text-xl font-semibold text-slate-500">/ <span id="result-total">0</span> 問</span>
+                    </div>
+                    <div id="result-percentage" class="text-sm font-bold mt-2 text-slate-700 dark:text-slate-300"></div>
+                </div>
+
+                <!-- 間違えた問題リスト -->
+                <div id="result-mistakes-section" class="text-left mb-6 hidden">
+                    <h3 class="text-sm font-bold text-slate-700 dark:text-slate-200 mb-3">今回間違えた問題（自動で復習リストに保存されました）</h3>
+                    <div id="result-mistakes-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button onclick="goHome()" class="px-6 py-3 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 font-bold text-sm rounded-xl transition">
+                        ホームへ戻る
+                    </button>
+                    <button onclick="retryMistakes()" id="retry-mistakes-btn" class="hidden px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm rounded-xl shadow transition">
+                        間違えた問題だけ再挑戦
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 確認ダイアログモーダル（alert不使用の確認用） -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-200">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 max-w-md w-full shadow-2xl border border-slate-200 dark:border-slate-700 transform scale-95 transition-transform duration-200" id="confirm-modal-box">
+            <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-2">確認</h3>
+            <p id="confirm-modal-msg" class="text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">本当に戻りますか？現在の進捗はリセットされます。</p>
+            <div class="flex justify-end gap-3">
+                <button onclick="closeConfirmModal(false)" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                    いいえ
+                </button>
+                <button onclick="closeConfirmModal(true)" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow transition">
+                    はい
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- カスタム通知トースト -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-800 dark:bg-slate-700 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg pointer-events-none"></div>
+
+    <script>
+        // ==========================================
+        // 天気記号SVG生成ヘルパー（指定の5種類のみ）
+        // ==========================================
+        function getWeatherSymbolSVG(type) {
+            const baseStart = `<svg width="96" height="96" viewBox="0 0 100 100" class="stroke-slate-800 dark:stroke-slate-100" fill="none" stroke-width="5">`;
+            const baseEnd = `</svg>`;
+            switch (type) {
+                case 'kaisei': // 快晴
+                    return `${baseStart}<circle cx="50" cy="50" r="36" fill="white" class="dark:fill-slate-800" />${baseEnd}`;
+                case 'hare': // 晴れ
+                    return `${baseStart}<circle cx="50" cy="50" r="36" fill="white" class="dark:fill-slate-800" /><line x1="50" y1="14" x2="50" y2="86" />${baseEnd}`;
+                case 'kumori': // 曇り
+                    return `${baseStart}<circle cx="50" cy="50" r="36" fill="white" class="dark:fill-slate-800" /><circle cx="50" cy="50" r="24" />${baseEnd}`;
+                case 'ame': // 雨
+                    return `${baseStart}<circle cx="50" cy="50" r="36" class="fill-slate-800 dark:fill-slate-100" />${baseEnd}`;
+                case 'yuki': // 雪
+                    return `${baseStart}<circle cx="50" cy="50" r="36" fill="white" class="dark:fill-slate-800" />
+                        <line x1="50" y1="22" x2="50" y2="78" stroke-width="4" />
+                        <line x1="26" y1="36" x2="74" y2="64" stroke-width="4" />
+                        <line x1="74" y1="36" x2="26" y2="64" stroke-width="4" />${baseEnd}`;
+                default:
+                    return '';
+            }
+        }
+
+        // 前線記号SVGヘルパー
+        function getFrontSymbolSVG(type) {
+            const w = `<svg width="200" height="44" viewBox="0 0 200 44" class="stroke-slate-800 dark:stroke-slate-100">`;
+            const end = `</svg>`;
+            if (type === 'warm') {
+                return `${w}<line x1="10" y1="28" x2="190" y2="28" stroke-width="3" />
+                    <path d="M 35 28 A 12 12 0 0 1 59 28 Z" class="fill-rose-500 stroke-rose-600" />
+                    <path d="M 90 28 A 12 12 0 0 1 114 28 Z" class="fill-rose-500 stroke-rose-600" />
+                    <path d="M 145 28 A 12 12 0 0 1 169 28 Z" class="fill-rose-500 stroke-rose-600" />${end}`;
+            } else if (type === 'cold') {
+                return `${w}<line x1="10" y1="28" x2="190" y2="28" stroke-width="3" />
+                    <polygon points="35,28 47,12 59,28" class="fill-blue-500 stroke-blue-600" />
+                    <polygon points="90,28 102,12 114,28" class="fill-blue-500 stroke-blue-600" />
+                    <polygon points="145,28 157,12 169,28" class="fill-blue-500 stroke-blue-600" />${end}`;
+            } else if (type === 'stationary') {
+                return `${w}<line x1="10" y1="22" x2="190" y2="22" stroke-width="3" />
+                    <path d="M 30 22 A 12 12 0 0 1 54 22 Z" class="fill-rose-500 stroke-rose-600" />
+                    <polygon points="75,22 87,38 99,22" class="fill-blue-500 stroke-blue-600" />
+                    <path d="M 120 22 A 12 12 0 0 1 144 22 Z" class="fill-rose-500 stroke-rose-600" />
+                    <polygon points="160,22 172,38 184,22" class="fill-blue-500 stroke-blue-600" />${end}`;
+            } else if (type === 'occluded') {
+                return `${w}<line x1="10" y1="28" x2="190" y2="28" stroke-width="3" />
+                    <path d="M 28 28 A 11 11 0 0 1 50 28 Z" class="fill-purple-500 stroke-purple-600" />
+                    <polygon points="55,28 66,12 77,28" class="fill-purple-500 stroke-purple-600" />
+                    <path d="M 110 28 A 11 11 0 0 1 132 28 Z" class="fill-purple-500 stroke-purple-600" />
+                    <polygon points="137,28 148,12 159,28" class="fill-purple-500 stroke-purple-600" />${end}`;
+            }
+            return '';
+        }
+
+        // ==========================================
+        // 全問題データベース（一般102問 ＋ 応用60問 ＝ 計162問）
+        // ==========================================
+        const QUESTIONS = [
+            // ------------------------------------------
+            // 【一般1】高気圧と低気圧・風（20問）
+            // ------------------------------------------
+            { id: 'g1_1', group: 'general', category: '高気圧と低気圧', type: 'choice', question: '周囲より気圧が高いところを何というか。', choices: ['高気圧', '低気圧', '前線面', '気団'], answer: '高気圧', explanation: '周囲より気圧が高いところを高気圧といい、天気図では「高」または「H」で表されます。' },
+            { id: 'g1_2', group: 'general', category: '高気圧と低気圧', type: 'choice', question: '北半球の高気圧の中心付近における気流と、地表付近での風の吹き方の組み合わせとして正しいものはどれか。', choices: ['下降気流・中心から時計回りに吹き出す', '下降気流・中心に向かって反時計回りに吹き込む', '上昇気流・中心から時計回りに吹き出す', '上昇気流・中心に向かって反時計回りに吹き込む'], answer: '下降気流・中心から時計回りに吹き出す', explanation: '北半球の高気圧では下降気流が生じており、地表にぶつかってコリオリの力を受けながら中心から時計回りに吹き出します。' },
+            { id: 'g1_3', group: 'general', category: '高気圧と低気圧', type: 'ox', question: '高気圧の地域では下降気流があるため、水蒸気が凝結しにくく、基本的に天気がよい（晴れやすい）。', answer: '〇', explanation: '正しい。空気が下降すると圧縮されて温度が上がるため、雲ができにくく晴れやすくなります。' },
+            { id: 'g1_4', group: 'general', category: '高気圧と低気圧', type: 'choice', question: '北半球の低気圧の地表付近では、風はどのように吹くか。', choices: ['反時計回りに中心へ吹き込む', '時計回りに中心へ吹き込む', '反時計回りに中心から吹き出す', '時計回りに中心から吹き出す'], answer: '反時計回りに中心へ吹き込む', explanation: '北半球の低気圧では、地表付近の風が反時計回りに中心へ吹き込み、中心部で上昇気流が発生します。' },
+            { id: 'g1_5', group: 'general', category: '高気圧と低気圧', type: 'text', question: '地球の自転によって生じる、運動する物体に働く見かけの力を何というか。（カタカナ4文字で答えよ）', answer: 'コリオリ', accept: ['コリオリ', 'コリオリの力'], explanation: '地球の自転の影響で、北半球では進行方向に対して右向きに働く見かけの力「コリオリの力」が働きます。' },
+            { id: 'g1_6', group: 'general', category: '高気圧と低気圧', type: 'choice', question: 'ハドレー循環などにより、地球規模で定常的に下降気流が生じやすい緯度はどの付近か。', choices: ['緯度30度付近', '赤道付近（緯度0度）', '緯度60度付近', '緯度90度（極）付近のみ'], answer: '緯度30度付近', explanation: '赤道で上昇した上空の空気が緯度30度付近（亜熱帯高圧帯）で下降して高気圧をつくります。' },
+            { id: 'g1_7', group: 'general', category: '高気圧と低気圧', type: 'text', question: '冬のシベリア大陸のように、大規模な放射冷却によって空気が冷やされることで形成される高気圧を何というか。（漢字4文字）', answer: '寒冷高気圧', accept: ['寒冷高気圧', 'シベリア高気圧'], explanation: '冬の大陸では放射冷却により地表付近の空気が冷やされ重くなり、下降気流が生じて寒冷高気圧ができます。' },
+            { id: 'g1_8', group: 'general', category: '高気圧と低気圧', type: 'choice', question: '水平面における気圧の等しい地点を結んだ線を何というか。', choices: ['等圧線', '等温線', '前線', '等高線'], answer: '等圧線', explanation: '気圧の起伏を表した線を等圧線といいます。' },
+            { id: 'g1_9', group: 'general', category: '高気圧と低気圧', type: 'calc', question: '天気図の等圧線は1000hPaを基準として何hPaごとに引かれ、何hPaごとに太線で描かれるか。順に数字2つを「・」でつないで答えよ。', answer: '4・20', accept: ['4・20', '4,20', '4と20'], explanation: '等圧線は1000hPaを基準に「4」hPaごとに細線、「20」hPaごとに太線が引かれます。' },
+            { id: 'g1_10', group: 'general', category: '高気圧と低気圧', type: 'ox', question: '天気図において、等圧線の間隔が狭いところほど気圧差が激しく、強い風が吹く。', answer: '〇', explanation: '正しい。等圧線が密集しているほど気圧の傾き（気圧傾度）が急で、強い風が吹きます。' },
+            { id: 'g1_11', group: 'general', category: '高気圧と低気圧', type: 'choice', question: '低気圧の中心付近で雲ができやすく、雨や曇りになりやすい直接の理由は何か。', choices: ['上昇気流によって空気が膨張し冷やされ、水蒸気が凝結するから', '下降気流によって空気が圧縮され温められるから', '海から乾いた風が吹き込むから', 'コリオリの力が働かなくなるから'], answer: '上昇気流によって空気が膨張し冷やされ、水蒸気が凝結するから', explanation: '上昇気流で気圧が下がって空気が膨張・冷却され、露点に達して水蒸気が凝結し雲が発生します。' },
+            { id: 'g1_12', group: 'general', category: '高気圧と低気圧', type: 'choice', question: '温帯（中緯度）において低気圧が発生する主な原因は何か。', choices: ['寒気と暖気の衝突（前線の形成）', '大規模な放射冷却', '海水の急激な冷却', 'ハドレー循環の下降流'], answer: '寒気と暖気の衝突（前線の形成）', explanation: '温帯では北からの寒気と南からの暖気が衝突し、暖かい空気が押し上げられることで温帯低気圧が発生します。' },
+            { id: 'g1_13', group: 'general', category: '高気圧と低気圧', type: 'choice', question: '熱帯の海上で低気圧が発生する主な原因は何か。', choices: ['暖かい海面からの水蒸気の供給と強い上昇気流', '寒気と暖気の衝突', '大陸の放射冷却', '偏西風の蛇行のみ'], answer: '暖かい海面からの水蒸気の供給と強い上昇気流', explanation: '熱帯の暖かい海上では大量の水蒸気を含んだ暖かい空気が上昇することで熱帯低気圧が発生します。' },
+            { id: 'g1_14', group: 'general', category: '高気圧と低気圧', type: 'ox', question: '高気圧の中心付近では気圧が最も高く、外側に向かって気圧が低くなる。', answer: '〇', explanation: '正しい。高気圧は中心が最高気圧となります。' },
+            { id: 'g1_15', group: 'general', category: '高気圧と低気圧', type: 'ox', question: '低気圧の中心付近では気圧が周囲より高いため、空気が四方八方に吹き出す。', answer: '×', question: '誤り。低気圧の中心は周囲より気圧が低いため、空気は「中心に向かって」吹き込みます。' },
+            { id: 'g1_16', group: 'general', category: '高気圧と低気圧', type: 'text', question: '北半球において、風は高気圧の中心から見てどちら回りに吹き出すか。（漢字2文字）', answer: '時計', accept: ['時計', '時計回り'], explanation: '北半球の高気圧では時計回りに吹き出します。' },
+            { id: 'g1_17', group: 'general', category: '高気圧と低気圧', type: 'text', question: '北半球において、風は低気圧の中心に向かってどちら回りに吹き込むか。（カタカナ4文字）', answer: 'ハンジ', accept: ['反時計', 'はんとき', '反時計回り'], explanation: '北半球の低気圧では反時計回りに吹き込みます。' },
+            { id: 'g1_18', group: 'general', category: '高気圧と低気圧', type: 'choice', question: '高気圧におおわれているときの天気図上の特徴として適切なものはどれか。', choices: ['等圧線がまばらで、中心付近に「高」または「H」と書かれる', '等圧線が極端に狭く密集している', '前線がたくさん描かれている', '中心にいつも台風の目が描かれる'], answer: '等圧線がまばらで、中心付近に「高」または「H」と書かれる', explanation: '高気圧の中心は等圧線の間隔が比較的広くなります。' },
+            { id: 'g1_19', group: 'general', category: '高気圧と低気圧', type: 'ox', question: '下降気流が生じる場所では、空気の密度が高くなり、雲が消えていく。', answer: '〇', explanation: '正しい。下降すると圧縮されて温度が上がるため雲が消滅します。' },
+            { id: 'g1_20', group: 'general', category: '高気圧と低気圧', type: 'text', question: '高気圧を表す天気図上のアルファベット1文字は何か。', answer: 'H', accept: ['H', 'h'], explanation: 'High（ハイ）の頭文字「H」で表されます。' },
+
+            // ------------------------------------------
+            // 【一般2】温帯低気圧と前線（20問）
+            // ------------------------------------------
+            { id: 'g2_1', group: 'general', category: '温帯低気圧と前線', type: 'text', question: '性質の異なる寒気団と暖気団が接する境界面を前線面といい、前線面と地表が交わる線を何というか。（漢字2文字）', answer: '前線', accept: ['前線'], explanation: '前線面と地表面が交わる線を「前線」といいます。' },
+            { id: 'g2_2', group: 'general', category: '温帯低気圧と前線', type: 'choice', question: '温帯低気圧からは、通常どの方向に温暖前線と寒冷前線が延びているか。', choices: ['温暖前線が南東へ、寒冷前線が南西へ延びる', '温暖前線が南西へ、寒冷前線が南東へ延びる', '温暖前線が北東へ、寒冷前線が北西へ延びる', '温暖前線が北西へ、寒冷前線が南東へ延びる'], answer: '温暖前線が南東へ、寒冷前線が南西へ延びる', explanation: '北半球の温帯低気圧では東側に温暖前線、西側に寒冷前線が延びます。' },
+            { id: 'g2_3', group: 'general', category: '温帯低気圧と前線', type: 'choice', question: '温暖前線の構造と天気の特徴として正しいものはどれか。', choices: ['傾斜が緩やかな前線面で、広い範囲におだやかな雨が長時間降る', '壁のように急な前線面で、狭い範囲に激しい雨が短時間降る', '前線通過後に気温が下がり、北寄りの風に変わる', '主に積乱雲が発達する'], answer: '傾斜が緩やかな前線面で、広い範囲におだやかな雨が長時間降る', explanation: '温暖前線では暖気が緩やかに這い上がり、層状の雲が広がって長い雨が降ります。' },
+            { id: 'g2_4', group: 'general', category: '温帯低気圧と前線', type: 'choice', question: '寒冷前線の構造と天気の特徴として正しいものはどれか。', choices: ['急な前線面で積乱雲が発達し、狭い範囲で短時間に強い雨が降る', '緩やかな前線面で乱層雲が広がり、広い範囲で長い雨が降る', '通過後に気温が上がり、南寄りの風に変わる', '移動速度が温暖前線より遅い'], answer: '急な前線面で積乱雲が発達し、狭い範囲で短時間に強い雨が降る', explanation: '寒冷前線は寒気が暖気の下に潜り込み積乱雲を発達させ、強い雨をもたらします。' },
+            { id: 'g2_5', group: 'general', category: '温帯低気圧と前線', type: 'text', question: '寒気と暖気の押す力がほぼ同じくらいで、前線がほとんど動かないものを何前線というか。（漢字4文字）', answer: '停滞前線', accept: ['停滞前線'], explanation: '勢力が釣り合って同じ場所に留まる前線を「停滞前線」といいます。' },
+            { id: 'g2_6', group: 'general', category: '温帯低気圧と前線', type: 'text', question: '移動速度の速い寒冷前線が、前の温暖前線に追いついたときにできる前線を何というか。（漢字4文字）', answer: '閉塞前線', accept: ['閉塞前線'], explanation: '追いついて暖気が上空へ押し上げられる前線を「閉塞前線」といいます。' },
+            { id: 'g2_7', group: 'general', category: '温帯低気圧と前線', type: 'choice', question: '寒冷前線が通過した直後の地上における気温と風向の変化として正しいものはどれか。', choices: ['気温が下がり、北寄りの風に変わる', '気温が上がり、南寄りの風に変わる', '気温が下がり、南寄りの風に変わる', '気温が上がり、北寄りの風に変わる'], answer: '気温が下がり、北寄りの風に変わる', explanation: '寒冷前線通過後は寒気団に入るため気温が急降下し、風向は北寄りになります。' },
+            { id: 'g2_8', group: 'general', category: '温帯低気圧と前線', type: 'choice', question: '温暖前線が通過した直後の地上における気温と風向の変化として正しいものはどれか。', choices: ['気温が上がり、南寄りの風に変わる', '気温が下がり、北寄りの風に変わる', '気温が上がり、北寄りの風に変わる', '気温が下がり、東寄りの風に変わる'], answer: '気温が上がり、南寄りの風に変わる', explanation: '温暖前線通過後は暖気域に入るため気温が上昇し、南寄りの風に変わります。' },
+            { id: 'g2_9', group: 'general', category: '温帯低気圧と前線', type: 'ox', question: '温暖前線付近にできる雲は、高いところから順に「巻雲 → 巻層雲 → 高層雲 → 乱層雲」の順で現れる。', answer: '〇', explanation: '正しい。温暖前線の接近に伴い、高い雲から低い雲へと順に現れます。' },
+            { id: 'g2_10', group: 'general', category: '温帯低気圧と前線', type: 'choice', question: '寒冷前線付近で発達する代表的な雲の組み合わせはどれか。', choices: ['積乱雲・積雲・層積雲', '巻雲・巻層雲・乱層雲', '巻積雲のみ', '霧のみ'], answer: '積乱雲・積雲・層積雲', explanation: '寒冷前線では強い上昇気流で積乱雲や積雲が発達します。' },
+            { id: 'g2_11', group: 'general', category: '温帯低気圧と前線', type: 'choice', question: '次の図が表す前線はどれか。', visual: getFrontSymbolSVG('stationary'), choices: ['停滞前線', '閉塞前線', '温暖前線', '寒冷前線'], answer: '停滞前線', explanation: '半円と三角形が交互に並ぶ記号は停滞前線です。' },
+            { id: 'g2_12', group: 'general', category: '温帯低気圧と前線', type: 'choice', question: '次の図が表す前線はどれか。', visual: getFrontSymbolSVG('occluded'), choices: ['閉塞前線', '停滞前線', '温暖前線', '寒冷前線'], answer: '閉塞前線', explanation: '半円と三角形が同じ向きに並ぶ記号は閉塞前線です。' },
+            { id: 'g2_13', group: 'general', category: '温帯低気圧と前線', type: 'ox', question: '温帯低気圧は、上空の偏西風の影響を受けて、日本付近を西から東へ移動する。', answer: '〇', explanation: '正しい。偏西風により西から東へ移動します。' },
+            { id: 'g2_14', group: 'general', category: '温帯低気圧と前線', type: 'ox', question: '温暖前線面は、寒冷前線面に比べて傾斜が急である。', answer: '×', explanation: '誤り。温暖前線面は「緩やか」、寒冷前線面は「急」な傾斜をしています。' },
+            { id: 'g2_15', group: 'general', category: '温帯低気圧と前線', type: 'text', question: '低気圧の中心の西側に延びる、寒気が暖気を押し出す前線を何前線というか。（漢字4文字）', answer: '寒冷前線', accept: ['寒冷前線'], explanation: '西側に延びるのは寒冷前線です。' },
+            { id: 'g2_16', group: 'general', category: '温帯低気圧と前線', type: 'text', question: '低気圧の中心の東側に延びる、暖気が寒気の上へ這い上がる前線を何前線というか。（漢字4文字）', answer: '温暖前線', accept: ['温暖前線'], explanation: '東側に延びるのは温暖前線です。' },
+            { id: 'g2_17', group: 'general', category: '温帯低気圧と前線', type: 'ox', question: '閉塞前線が形成されると、地表付近の温帯低気圧は勢力を弱めて消滅していく。', answer: '〇', explanation: '正しい。エネルギー源である温度差が失われ消滅します。' },
+            { id: 'g2_18', group: 'general', category: '温帯低気圧と前線', type: 'choice', question: '温暖前線の天気記号の色や形状において、日本の天気図で使われる半円はどの方向に向けて描かれるか。', choices: ['前線の進む方向（前線が向かう側）', '北極の方向', '低気圧の中心の方向', '常に西向き'], answer: '前線の進む方向（前線が向かう側）', explanation: '前線の記号（半円や三角）は前線の進行方向（尖っている側・向かう側）に突起が向きます。' },
+            { id: 'g2_19', group: 'general', category: '温帯低気圧と前線', type: 'ox', question: '前線面の上側には冷たい空気（寒気）があり、下側には暖かい空気（暖気）がある。', answer: '×', explanation: '誤り。前線面では、軽い暖かい空気（暖気）が「上側」、重い冷たい空気（寒気）が「下側」に位置します。' },
+            { id: 'g2_20', group: 'general', category: '温帯低気圧と前線', type: 'text', question: '日本の上空を西から東へ吹く、地球規模の強い偏った西風を何というか。（カタカナ4文字）', answer: '偏西風', accept: ['偏西風'], explanation: '中緯度の上空を吹く強い西風を「偏西風」といいます。' },
+
+            // ------------------------------------------
+            // 【一般3】台風・気象観測・天気図（22問）
+            // ------------------------------------------
+            { id: 'g3_1', group: 'general', category: '台風と気象観測', type: 'calc', question: '北太平洋西部に存在する熱帯低気圧のうち、中心付近の最大風速が何m/s以上になったものを「台風」と呼ぶか。', answer: '17.2', accept: ['17.2', '17.2m/s'], explanation: '最大風速約17.2m/s以上の熱帯低気圧が台風と呼ばれます。' },
+            { id: 'g3_2', group: 'general', category: '台風と気象観測', type: 'choice', question: '台風が発達するためのエネルギー源として最も重要なものは何か。', choices: ['水蒸気が凝結するときに放出される潜熱', '寒気と暖気が衝突する運動エネルギー', '大陸からの放射冷却', '地球の磁場エネルギー'], answer: '水蒸気が凝結するときに放出される潜熱', explanation: '海水から蒸発した水蒸気が凝結する際の「潜熱」が台風の発達エネルギー源です。' },
+            { id: 'g3_3', group: 'general', category: '台風と気象観測', type: 'choice', question: '台風の中心に雲のない「台風の目」ができる主な理由は何か。', choices: ['強い風による遠心力と気圧傾度力が釣り合い、中心部に弱い下降気流が生じるから', '中心部だけ海水温が0℃以下になるから', '中心部にはコリオリの力が働かないから', '中心部に高気圧が入り込むから'], answer: '強い風による遠心力と気圧傾度力が釣り合い、中心部に弱い下降気流が生じるから', explanation: '中心付近の猛烈な回転による遠心力で空気が中心に入り込めず、目のすぐ内側で弱い下降気流が生じるためです。' },
+            { id: 'g3_4', group: 'general', category: '台風と気象観測', type: 'choice', question: '日本付近へ北上してきた台風が、加速しながら北東へ進路を変える原因となる風は何か。', choices: ['偏西風', '貿易風', '極東風', '海陸風'], answer: '偏西風', explanation: '台風は中緯度で偏西風に乗って加速しながら北東へ進みます。' },
+            { id: 'g3_5', group: 'general', category: '台風と気象観測', type: 'text', question: '台風の進行方向に対して右半分の領域は、風が特に強いため何と呼ばれるか。（漢字4文字）', answer: '危険半円', accept: ['危険半円'], explanation: '進行方向と風の向きが重なり風が強まる右半分を「危険半円」といいます。' },
+            { id: 'g3_6', group: 'general', category: '台風と気象観測', type: 'choice', question: '湿度を測定する乾湿計は、水のどのような性質を利用しているか。', choices: ['水が蒸発するときに周囲から熱（潜熱）を奪う性質', '水が凍るときに体積が膨張する性質', '水が4℃で最も密度が大きくなる性質', '水が電気を通しやすい性質'], answer: '水が蒸発するときに周囲から熱（潜熱）を奪う性質', explanation: '湿球ガーゼからの水分蒸発による気化熱冷却を利用しています。' },
+            { id: 'g3_7', group: 'general', category: '台風と気象観測', type: 'choice', question: '気象観測において、風向はどのように表すか。', choices: ['風が吹いてくる方向を16方位で表す', '風が吹いていく方向を16方位で表す', '風が吹いてくる方向を8方位で表す', '風が吹いていく方向を32方位で表す'], answer: '風が吹いてくる方向を16方位で表す', explanation: '風向は「風が吹いてくる方向」を16方位で表します。' },
+            { id: 'g3_8', group: 'general', category: '台風と気象観測', type: 'calc', question: '気象観測で用いる風力は、風の強さを何段階の階級で表したものか。', answer: '13', accept: ['13', '13段階'], explanation: '風力階級は0から12までの全13段階です。' },
+            { id: 'g3_9', group: 'general', category: '台風と気象観測', type: 'calc', question: '天気の判定において、雲量が「0〜1」のときの天気は何か。（漢字2文字）', answer: '快晴', accept: ['快晴'], explanation: '雲量0〜1は快晴です。' },
+            { id: 'g3_10', group: 'general', category: '台風と気象観測', type: 'choice', question: 'この天気記号はなんですか。', visual: getWeatherSymbolSVG('kaisei'), choices: ['快晴', '晴れ', '曇り', '雨'], answer: '快晴', explanation: '白丸は快晴を表します。' },
+            { id: 'g3_11', group: 'general', category: '台風と気象観測', type: 'choice', question: 'この天気記号はなんですか。', visual: getWeatherSymbolSVG('hare'), choices: ['晴れ', '快晴', '曇り', '雪'], answer: '晴れ', explanation: '丸に縦線1本は晴れを表します。' },
+            { id: 'g3_12', group: 'general', category: '台風と気象観測', type: 'choice', question: 'この天気記号はなんですか。', visual: getWeatherSymbolSVG('kumori'), choices: ['曇り', '快晴', '晴れ', '雨'], answer: '曇り', explanation: '二重丸は曇りを表します。' },
+            { id: 'g3_13', group: 'general', category: '台風と気象観測', type: 'choice', question: 'この天気記号はなんですか。', visual: getWeatherSymbolSVG('ame'), choices: ['雨', '雪', '曇り', '快晴'], answer: '雨', explanation: '黒丸は雨を表します。' },
+            { id: 'g3_14', group: 'general', category: '台風と気象観測', type: 'choice', question: 'この天気記号はなんですか。', visual: getWeatherSymbolSVG('yuki'), choices: ['雪', '雨', '晴れ', '曇り'], answer: '雪', explanation: '丸に米印は雪を表します。' },
+            { id: 'g3_15', group: 'general', category: '台風と気象観測', type: 'ox', question: '雲量が2〜8のときの天気は「晴れ」と判定される。', answer: '〇', explanation: '正しい。雲量2〜8は晴れです。' },
+            { id: 'g3_16', group: 'general', category: '台風と気象観測', type: 'ox', question: '雲量が9〜10のときの天気は「快晴」と判定される。', answer: '×', explanation: '誤り。雲量9〜10は「曇り」です。' },
+            { id: 'g3_17', group: 'general', category: '台風と気象観測', type: 'text', question: '台風の進行方向に対して、風が比較的弱い左半分の領域を何というか。（漢字4文字）', answer: '可航半円', accept: ['可航半円'], explanation: '風の強い右側を危険半円、左側を可航半円といいます。' },
+            { id: 'g3_18', group: 'general', category: '台風と気象観測', type: 'text', question: '北太平洋西部以外のアメリカ大陸周辺で発生する熱帯低気圧を何というか。（カタカナ5文字）', answer: 'ハリケーン', accept: ['ハリケーン'], explanation: '大西洋・北東太平洋ではハリケーンと呼ばれます。' },
+            { id: 'g3_19', group: 'general', category: '台風と気象観測', type: 'text', question: 'インド洋や太平洋南部で発生する熱帯低気圧を何というか。（カタカナ6文字）', answer: 'サイクロン', accept: ['サイクロン'], explanation: 'インド洋等ではサイクロンと呼ばれます。' },
+            { id: 'g3_20', group: 'general', category: '台風と気象観測', type: 'ox', question: '台風は北半球では反時計回りに空気が吹き込む熱帯低気圧の一種である。', answer: '〇', explanation: '正しい。台風は熱帯低気圧が発達したもので、北半球では反時計回りに吹き込みます。' },
+            { id: 'g3_21', group: 'general', category: '台風と気象観測', type: 'text', question: '気象観測で気圧を測るために用いられる気圧計の名称を1つ答えよ。（漢字4文字）', answer: 'アネロイド気圧計', accept: ['アネロイド気圧計', '水銀気圧計'], explanation: 'アネロイド気圧計や水銀気圧計が使われます。' },
+            { id: 'g3_22', group: 'general', category: '台風と気象観測', type: 'ox', question: 'アメダスとは、地域気象観測システムの略称であり、全国各地の雨量や風向・風速などを自動観測している。', answer: '〇', explanation: '正しい。AMeDASは自動気象観測システムです。' },
+
+            // ------------------------------------------
+            // 【一般4】日本の季節と天気・気象災害（20問）
+            // ------------------------------------------
+            { id: 'g4_1', group: 'general', category: '日本の季節と気象災害', type: 'choice', question: '冬の日本付近に発達する、寒冷で乾燥した性質をもつ気団はどれか。', choices: ['シベリア気団', '小笠原気団', 'オホーツク海気団', '揚子江気団'], answer: 'シベリア気団', explanation: '冬の大陸北部で発達するシベリア気団は寒冷・乾燥です。' },
+            { id: 'g4_2', group: 'general', category: '日本の季節と気象災害', type: 'choice', question: '夏の日本をおおう、高温で湿潤な性質をもつ気団はどれか。', choices: ['小笠原気団', 'シベリア気団', 'オホーツク海気団', '揚子江気団'], answer: '小笠原気団', explanation: '夏の太平洋で発達する小笠原気団は高温・湿潤です。' },
+            { id: 'g4_3', group: 'general', category: '日本の季節と気象災害', type: 'choice', question: '梅雨の時期に日本付近に停滞前線をつくる、寒冷で湿潤な気団はどれか。', choices: ['オホーツク海気団', 'シベリア気団', '小笠原気団', '揚子江気団'], answer: 'オホーツク海気団', explanation: 'オホーツク海気団は寒冷・湿潤です。' },
+            { id: 'g4_4', group: 'general', category: '日本の季節と気象災害', type: 'text', question: '冬の日本付近の典型的な気圧配置を漢字4文字で何というか。', answer: '西高東低', accept: ['西高東低'], explanation: '西に高く東に低い「西高東低」の冬型になります。' },
+            { id: 'g4_5', group: 'general', category: '日本の季節と気象災害', type: 'choice', question: '冬に日本海側で大雪が降る理由として、季節風が水蒸気を補給する海はどこか。', choices: ['日本海（暖流が流れる海面）', '太平洋', 'オホーツク海', '東シナ海'], answer: '日本海（暖流が流れる海面）', explanation: '暖かい日本海から大量の水蒸気を受け取り、山脈にぶつかり大雪となります。' },
+            { id: 'g4_6', group: 'general', category: '日本の季節と気象災害', type: 'text', question: '春や秋に大陸からちぎれて東へ移動し、周期的な晴れをもたらす高気圧を何というか。（漢字5文字）', answer: '移動性高気圧', accept: ['移動性高気圧'], explanation: '春・秋は移動性高気圧と低気圧が交互に通過します。' },
+            { id: 'g4_7', group: 'general', category: '日本の季節と気象災害', type: 'choice', question: '梅雨の後半に西日本などで集中豪雨が発生しやすくなる理由は何か。', choices: ['太平洋高気圧の外側から南の湿った暖かい空気が強く流れ込むから', 'シベリア気団が急に発達するから', 'オホーツク海気団が乾燥しているから', '偏西風が消滅するから'], answer: '太平洋高気圧の外側から南の湿った暖かい空気が強く流れ込むから', explanation: '太平洋高気圧の縁を回って湿った暖気が梅雨前線に大量に流れ込むためです。' },
+            { id: 'g4_8', group: 'general', category: '日本の季節と気象災害', type: 'choice', question: '日本の季節を気象学的に分類するとき、春・夏・秋・冬に加えて何と何の6つに分けるのが適切とされるか。', choices: ['梅雨と秋雨', '大寒と大暑', '立春と立秋', '雨季と乾季'], answer: '梅雨と秋雨', explanation: '梅雨と秋雨を加えた6つに分類されます。' },
+            { id: 'g4_9', group: 'general', category: '日本の季節と気象災害', type: 'text', question: '積乱雲が次々と連続して発生し一列に並ぶことで特定の地域に長時間豪雨をもたらす現象を何というか。（漢字5文字）', answer: '線状降水帯', accept: ['線状降水帯'], explanation: '「線状降水帯」は大水害を引き起こします。' },
+            { id: 'g4_10', group: 'general', category: '日本の季節と気象災害', type: 'choice', question: '台風接近時に発生する「高潮」の2つの主な発生メカニズムは何か。', choices: ['低い気圧による海面の吸い上げ効果と、強風による吹き寄せ効果', '海底地震による津波と満潮の重なり', '河川の氾濫と海流の逆流', '降水量による海水の希釈と温度上昇'], answer: '低い気圧による海面の吸い上げ効果と、強風による吹き寄せ効果', explanation: '気圧低下による吸い上げと強風の吹き寄せが原因です。' },
+            { id: 'g4_11', group: 'general', category: '日本の季節と気象災害', type: 'choice', question: '大雨によって引き起こされる代表的な3つの土砂災害の組み合わせはどれか。', choices: ['がけ崩れ・土石流・地すべり', '高潮・津波・液状化', 'フェーン現象・ヒートアイランド・光化学スモッグ', '竜巻・ひょう・霜害'], answer: 'がけ崩れ・土石流・地すべり', explanation: 'がけ崩れ・土石流・地すべりが土砂災害の3大形式です。' },
+            { id: 'g4_12', group: 'general', category: '日本の季節と気象災害', type: 'ox', question: 'アスファルト舗装が多く雨水が地下に染み込みにくい都市部では、短時間の集中豪雨で浸水する「都市型水害」が起きやすい。', answer: '〇', explanation: '正しい。地表のアスファルト化が原因となります。' },
+            { id: 'g4_13', group: 'general', category: '日本の季節と気象災害', type: 'choice', question: '夏に強い日差しで地面が温められると上昇気流で積乱雲が急発達し起こる局地的な短時間強雨を何というか。', choices: ['ゲリラ豪雨（局地的大雨）', 'しとしと雨', '霧雨', 'フェーン現象'], answer: 'ゲリラ豪雨（局地的大雨）', explanation: '夏の午後の急な強い雨はゲリラ豪雨と呼ばれます。' },
+            { id: 'g4_14', group: 'general', category: '日本の季節と気象災害', type: 'ox', question: 'シベリア気団は夏に日本へ発達して猛暑をもたらす。', answer: '×', explanation: '誤り。シベリア気団は「冬」に発達する寒冷・乾燥の気団です。' },
+            { id: 'g4_15', group: 'general', category: '日本の季節と気象災害', type: 'ox', question: '小笠原気団は冬に日本付近で大雪を降らせる主な原因である。', answer: '×', explanation: '誤り。小笠原気団は「夏」に高温・湿潤な天気をもたらします。' },
+            { id: 'g4_16', group: 'general', category: '日本の季節と気象災害', type: 'text', question: '春や秋に日本付近を通過する、移動性高気圧のあとには必ず何が接近するか。（漢字4文字）', answer: '低気圧', accept: ['低気圧', '温帯低気圧'], explanation: '高気圧と低気圧が交互にやってきます。' },
+            { id: 'g4_17', group: 'general', category: '日本の季節と気象災害', type: 'ox', question: '梅雨前線は、北のオホーツク海気団と南の小笠原気団がぶつかってできる停滞前線である。', answer: '〇', explanation: '正しい。両気団の衝突で梅雨前線が停滞します。' },
+            { id: 'g4_18', group: 'general', category: '日本の季節と気象災害', type: 'text', question: '秋の長雨をもたらす停滞前線を何というか。（漢字3文字）', answer: '秋雨前線', accept: ['秋雨前線', '秋雨'], explanation: '秋の停滞前線は秋雨前線（あるいはすすき梅雨）と呼ばれます。' },
+            { id: 'g4_19', group: 'general', category: '日本の季節と気象災害', type: 'ox', question: '日本海側の豪雪地帯では、湿った重い雪が積もることが多く、雪崩や屋根の雪下ろしへの警戒が必要である。', answer: '〇', explanation: '正しい。日本海側は水分を多く含んだ重い雪が多いのが特徴です。' },
+            { id: 'g4_20', group: 'general', category: '日本の季節と気象災害', type: 'text', question: '冬の季節風によって日本海側の山沿いに降るものの代表格は何か。（漢字1文字）', answer: '雪', accept: ['雪', '大雪'], explanation: '冬の日本海側は大雪になります。' },
+
+            // ------------------------------------------
+            // 【一般5】環境への影響・温暖化・オゾン層・酸性雨（20問）
+            // ------------------------------------------
+            { id: 'g5_1', group: 'general', category: '地球環境と人間活動', type: 'text', question: '都市部の気温が周囲の郊外よりも島状に高くなる現象を何というか。（カタカナ8文字）', answer: 'ヒートアイランド', accept: ['ヒートアイランド', 'ヒートアイランド現象'], explanation: '等温線が島状になる現象をヒートアイランド現象といいます。' },
+            { id: 'g5_2', group: 'general', category: '地球環境と人間活動', type: 'choice', question: 'ヒートアイランド現象の主な原因として適切でないものはどれか。', choices: ['都市部の緑地や森林の増加による蒸散作用の活発化', 'アスファルトやコンクリート舗装の増加', 'エアコンや自動車などからの人工排熱の増加', '高層ビル群による風通しの悪化'], answer: '都市部の緑地や森林の増加による蒸散作用の活発化', explanation: '緑地の「減少」が原因の一つです。' },
+            { id: 'g5_3', group: 'general', category: '地球環境と人間活動', type: 'choice', question: '温室効果ガスが地球を暖める仕組みとして正しい説明はどれか。', choices: ['地表から放出される赤外線（地球放射）を吸収して熱を宇宙に放出しにくくする', '太陽からの可視光線をすべて反射して地上へ届かなくする', 'オゾン層を破壊して紫外線を増やす', '海水を直接電気分解して熱を出す'], answer: '地表から放出される赤外線（地球放射）を吸収して熱を宇宙に放出しにくくする', explanation: '地表からの赤外線を吸収して大気を保温します。' },
+            { id: 'g5_4', group: 'general', category: '地球環境と人間活動', type: 'choice', question: '代表的な温室効果ガスとして挙げられているものの組み合わせはどれか。', choices: ['水蒸気・二酸化炭素・メタン・フロン', '窒素・酸素・アルゴン・ネオン', '硫黄酸化物・窒素酸化物・一酸化炭素・ヘリウム', '水素・オゾン・塩素・ラドン'], answer: '水蒸気・二酸化炭素・メタン・フロン', explanation: '主要な温室効果ガスは水蒸気、CO2、メタン、フロンなどです。' },
+            { id: 'g5_5', group: 'general', category: '地球環境と人間活動', type: 'choice', question: '地球温暖化が進むことで懸念される影響として誤っているものはどれか。', choices: ['氷河の拡大と海面の大幅な低下', '海氷の減少と海面の上昇', '農作物への影響や異常気象の増加', '熱帯性の感染症の拡大'], answer: '氷河の拡大と海面の大幅な低下', explanation: '温暖化により氷河は後退し、海面は「上昇」します。' },
+            { id: 'g5_6', group: 'general', category: '地球環境と人間活動', type: 'text', question: '1980年代前半から春に南極上空でオゾン層のオゾン量が著しく減少する領域が出現し始めた。この現象（領域）を何というか。（カタカナ6文字）', answer: 'オゾンホール', accept: ['オゾンホール'], explanation: '南極上空のオゾン濃度低下領域をオゾンホールといいます。' },
+            { id: 'g5_7', group: 'general', category: '地球環境と人間活動', type: 'choice', question: 'オゾン層を破壊する主な原因物質であり、かつて冷蔵庫の冷媒やスプレーに使われていた物質は何か。', choices: ['フロン', '二酸化炭素', 'メタン', '硫黄酸化物'], answer: 'フロン', explanation: 'フロンが成層圏で分解されオゾンを破壊します。' },
+            { id: 'g5_8', group: 'general', category: '地球環境と人間活動', type: 'text', question: 'オゾン層保護のためフロンの生産規制を定めた国際条約（議定書）を何というか。（漢字4文字＋議定書）', answer: 'モントリオール議定書', accept: ['モントリオール議定書', 'モントリオール'], explanation: '1987年に採択されたモントリオール議定書です。' },
+            { id: 'g5_9', group: 'general', category: '地球環境と人間活動', type: 'calc', question: '空気中の二酸化炭素が溶けているため通常の雨でも弱酸性を示す。通常の雨のpHは約いくつか。', answer: '5.6', accept: ['5.6'], explanation: '通常の雨のpHは約5.6です。' },
+            { id: 'g5_10', group: 'general', category: '地球環境と人間活動', type: 'choice', question: '酸性雨の主な原因物質として、工場や自動車の排気ガスから排出される2つの酸化物は何か。', choices: ['硫黄酸化物（SOx）と窒素酸化物（NOx）', '一酸化炭素（CO）とメタン（CH4）', '酸化カルシウムと酸化鉄', 'フロンとオゾン'], answer: '硫黄酸化物（SOx）と窒素酸化物（NOx）', explanation: 'SOxとNOxが酸性雨の原因となります。' },
+            { id: 'g5_11', group: 'general', category: '地球環境と人間活動', type: 'ox', question: '酸性雨は原因物質が風で運ばれるため、発生源から離れた国境を越えた広範囲に被害をもたらす。', answer: '〇', explanation: '正しい。越境汚染を引き起こします。' },
+            { id: 'g5_12', group: 'general', category: '地球環境と人間活動', type: 'choice', question: 'オゾン層が破壊されることで地表に増加し、生物に有害な影響を与える光線は何か。', choices: ['紫外線', '赤外線', '可視光線', '電波'], answer: '紫外線', explanation: 'オゾン層は有害な紫外線を遮る役割をもっています。' },
+            { id: 'g5_13', group: 'general', category: '地球環境と人間活動', type: 'ox', question: '二酸化炭素は温室効果ガスのひとつであり、近年の濃度上昇が地球温暖化の主因と考えられている。', answer: '〇', explanation: '正しい。CO2は主要な温室効果ガスです。' },
+            { id: 'g5_14', group: 'general', category: '地球環境と人間活動', type: 'ox', question: 'フロンガスは地上では非常に不安定ですぐに爆発する性質がある。', answer: '×', explanation: '誤り。フロンは地上では極めて「安定」で不燃性です。' },
+            { id: 'g5_15', group: 'general', category: '地球環境と人間活動', type: 'text', question: 'pHが5.6未満の雨を総称して何というか。（漢字3文字）', answer: '酸性雨', accept: ['酸性雨'], explanation: 'pH5.6以下の雨を酸性雨と呼びます。' },
+            { id: 'g5_16', group: 'general', category: '地球環境と人間活動', type: 'text', question: '大気中の温室効果ガスの中で、最も温室効果への寄与度が大きい気体は何か。（漢字3文字）', answer: '水蒸気', accept: ['水蒸気'], explanation: '温室効果に最も寄与しているのは水蒸気です（次いでCO2）。' },
+            { id: 'g5_17', group: 'general', category: '地球環境と人間活動', type: 'ox', question: 'ヒートアイランド現象により、都市部では夜間の気温が下がりにくくなる。', answer: '〇', explanation: '正しい。熱の放出が妨げられ熱帯夜が増加します。' },
+            { id: 'g5_18', group: 'general', category: '地球環境と人間活動', type: 'text', question: '大気汚染物質のSOxが水と反応してできる、酸性雨の成分となる強酸の名前は何か。（漢字2文字）', answer: '硫酸', accept: ['硫酸', 'H2SO4'], explanation: '硫黄酸化物からは硫酸が生成されます。' },
+            { id: 'g5_19', group: 'general', category: '地球環境と人間活動', type: 'ox', question: 'オゾンホールは北極の上空にのみ出現する現象である。', answer: '×', explanation: '誤り。オゾンホールは主に「南極」上空で顕著に出現します。' },
+            { id: 'g5_20', group: 'general', category: '地球環境と人間活動', type: 'ox', question: '地球温暖化が進むと、極地方の氷河が解けて海面が上昇する恐れがある。', answer: '〇', explanation: '正しい。海面上昇や気候変動が懸念されています。' }
+        ];
+
+        // 応用問題データベース（全60問）
+        const APPLIED_QUESTIONS = [
+            // --- 応用サブ1：気象計算・物理考察（15問） ---
+            { id: 'a1_1', group: 'applied', category: '応用：計算・物理考察', type: 'calc', question: '乾いた空気が上昇すると100mあたり1.0℃下がり、雲ができると100mあたり0.5℃下がる。標高0mで25.0℃の空気が1000mで雲ができ始め、3000mの山頂まで上昇したとき、山頂での気温は何℃か。', answer: '5.0', accept: ['5', '5.0', '5℃', '5.0℃'], explanation: '0〜1000m（1000m上昇）：10℃下がり15.0℃。1000〜3000m（2000m上昇）：10.0℃下がり、15.0－10.0＝5.0℃。' },
+            { id: 'a1_2', group: 'applied', category: '応用：計算・物理考察', type: 'calc', question: '前問の続き：標高3000mの山頂で気温5.0℃となった空気が、水分をすべて落とした後、反対側のふもと（標高0m）まで乾燥した空気として吹き降りた（フェーン現象）。ふもとの気温は何℃になるか。', answer: '35.0', accept: ['35', '35.0', '35℃', '35.0℃'], explanation: '乾燥断熱減率（100mにつき1.0℃上昇）で3000m下降すると30.0℃上がり、5.0＋30.0＝35.0℃になります。' },
+            { id: 'a1_3', group: 'applied', category: '応用：計算・物理考察', type: 'calc', question: '気温20℃の空気1m³の飽和水蒸気量が17.3gで、実際の水蒸気量が13.84g/m³のとき、湿度は何％か。', answer: '80', accept: ['80', '80%'], explanation: '(13.84 ÷ 17.3) × 100 ＝ 80％ です。' },
+            { id: 'a1_4', group: 'applied', category: '応用：計算・物理考察', type: 'calc', question: '気温25℃（飽和水蒸気量23.1g/m³）で湿度60％の空気1m³を、10℃（飽和水蒸気量9.4g/m³）まで冷やすと、何gの水滴が凝結するか。（小数第1位まで）', answer: '4.5', accept: ['4.5', '4.5g'], explanation: '元の水蒸気量は23.1×0.60＝13.86g。10℃では9.4gまでしか含めず、13.86－9.4＝4.46≒4.5gが凝結します。' },
+            { id: 'a1_5', group: 'applied', category: '応用：計算・物理考察', type: 'calc', question: '天気図でA地点が1000hPa、B地点が1016hPaのとき、間の等圧線は何本引かれるか。', answer: '3', accept: ['3', '3本'], explanation: '4hPaごとに1004, 1008, 1012hPaの3本が引かれます。' },
+            { id: 'a1_6', group: 'applied', category: '応用：計算・物理考察', type: 'calc', question: '時速45kmで北東へ進む台風が、360km離れた地点に到達するのは何時間後か。', answer: '8', accept: ['8', '8時間'], explanation: '360km ÷ 45km/h ＝ 8時間後です。' },
+            { id: 'a1_7', group: 'applied', category: '応用：計算・物理考察', type: 'calc', question: '気圧が1hPa下がると海面は約1cm上昇する。1013hPaの海域に943hPaの台風が接近したとき、吸い上げ効果で海面は約何cm上昇するか。', answer: '70', accept: ['70', '70cm'], explanation: '気圧差は1013－943＝70hPaなので約70cm上昇します。' },
+            { id: 'a1_8', group: 'applied', category: '応用：計算・物理考察', type: 'calc', question: '直径10cmの雨量計に1時間で深さ15mmたまった。直径20cmの雨量計を同じ場所に置いた場合、たまる水の深さは何mmか。', answer: '15', accept: ['15', '15mm'], explanation: '降水量は容器の大きさに関わらず水の深さ(mm)で表すため同じ15mmです。' },
+            { id: 'a1_9', group: 'applied', category: '応用：計算・物理考察', type: 'calc', question: '天気図の観測点右上に気圧の下2桁「07」とある。この地点の海面気圧は何hPaか。', answer: '1007', accept: ['1007', '1007hPa'], explanation: '00〜49は1000台なので1007hPaです。' },
+            { id: 'a1_10', group: 'applied', category: '応用：計算・物理考察', type: 'calc', question: '台風周辺で観測点右上の下2桁が「92」とある。この地点の気圧は何hPaか。', answer: '992', accept: ['992', '992hPa'], explanation: '50〜99は900台なので992hPaです。' },
+            { id: 'a1_11', group: 'applied', category: '応用：計算・物理考察', type: 'choice', question: '西側に高気圧、東側に低気圧があるとき、北半球の地上付近で吹く風向として最も適切なものはどれか。', choices: ['北西の風（北寄りから南東向き）', '東の風', '南の風', '西から東へまっすぐ'], answer: '北西の風（北寄りから南東向き）', explanation: 'コリオリの力が右向きに働くため北西の風になります。' },
+            { id: 'a1_12', group: 'applied', category: '応用：計算・物理考察', type: 'choice', question: '昼間に海から陸へ向かって「海風」が吹く理由として最も適切なものはどれか。', choices: ['陸地の方が海より温まりやすく、陸上で上昇気流が生じて気圧が低くなるから', '海の方が温まりやすいから', 'コリオリの力が逆転するから', '潮の満ち引きだから'], answer: '陸地の方が海より温まりやすく、陸上で上昇気流が生じて気圧が低くなるから', explanation: '陸が早く温まり低圧部となるため海から風が吹きます。' },
+            { id: 'a1_13', group: 'applied', category: '応用：計算・物理考察', type: 'ox', question: '気温が同じであれば、飽和水蒸気量は変わらないため、露点が高い空気ほど湿度が高いといえる。', answer: '〇', explanation: '正しい。露点が高いほど実際の水蒸気量が多く湿度も高くなります。' },
+            { id: 'a1_14', group: 'applied', category: '応用：計算・物理考察', type: 'choice', question: '上層天気図で等圧線が狭く強いジェット気流が吹いているとき、地上の温帯低気圧への影響は何か。', choices: ['上空で空気が吸い出されるため、地上の低気圧が急速に発達しやすい', 'すぐに消滅する', '西へ逆走する', '風速が0になる'], answer: '上空で空気が吸い出されるため、地上の低気圧が急速に発達しやすい', explanation: '上空の発散域の下で低気圧が急発達します。' },
+            { id: 'a1_15', group: 'applied', category: '応用：計算・物理考察', type: 'text', question: '衛星画像の台風の巨大な渦巻きは、下層の吹き込みではなく、上空でどのような動きをする雲を写したものか。（漢字4文字）', answer: '吹き出す', accept: ['吹き出す', '吹き出す雲'], explanation: '上空の「吹き出す雲」の渦を写したものです。' },
+
+            // --- 応用サブ2：前線通過・台風進路考察（15問） ---
+            { id: 'a2_1', group: 'applied', category: '応用：前線と天気変化', type: 'choice', question: '温帯低気圧の温暖前線が近づくとき、雲や天気の変化の順序として正しいものはどれか。', choices: ['巻雲・巻層雲が広がり乱層雲になって雨が降り、通過後に気温が上がる', '突然積乱雲で激しい雨のあと気温が下がる', '快晴のまま雪になる', '霧が晴れて気温が急降下する'], answer: '巻雲・巻層雲が広がり乱層雲になって雨が降り、通過後に気温が上がる', explanation: '高い雲から低い層状雲へ変わり長雨のあと気温が上がります。' },
+            { id: 'a2_2', group: 'applied', category: '応用：前線と天気変化', type: 'choice', question: '温暖前線と寒冷前線の間にある「暖気域」の典型的な天気と風向はどれか。', choices: ['晴れ間が見え、気温が高く、南寄りの風が吹く', '激しい雷雨で北寄りの風', 'しとしと長雨で東風', '無風で雪'], answer: '晴れ間が見え、気温が高く、南寄りの風が吹く', explanation: '暖気域では晴れて気温が高く南寄りの風が吹きます。' },
+            { id: 'a2_3', group: 'applied', category: '応用：前線と天気変化', type: 'choice', question: '温帯低気圧の中心の「北側」を低気圧が通過したとき、風向の変化として正しいものはどれか。', choices: ['東寄り → 北寄り → 西寄り（反時計回りに変化）', '南寄り → 西寄り → 北寄り', '常に南風', '西寄り → 南寄り'], answer: '東寄り → 北寄り → 西寄り（反時計回りに変化）', explanation: '北側を通過する場合は反時計回りに風向が変化します。' },
+            { id: 'a2_4', group: 'applied', category: '応用：前線と天気変化', type: 'choice', question: '温帯低気圧の中心の「南側」を低気圧が通過したとき、風向の変化として正しいものはどれか。', choices: ['南東寄り → 南寄り → 北西寄り（時計回りに変化）', '北東寄り → 北寄り', '常に北風', '西寄り'], answer: '南東寄り → 南寄り → 北西寄り（時計回りに変化）', explanation: '南側を通過する場合は時計回りに変化します。' },
+            { id: 'a2_5', group: 'applied', category: '応用：前線と天気変化', type: 'choice', question: '寒冷前線の移動速度が温暖前線よりも速い理由は何か。', choices: ['重く密度の大きい寒気が地面付近をくさびのように進み、暖気を直接押し退けるから', '偏西風が2倍強いから', '暖気がブレーキをかけるから', '水蒸気が発生しないから'], answer: '重く密度の大きい寒気が地面付近をくさびのように進み、暖気を直接押し退けるから', explanation: '重い寒気が下を突っ込んで進むため移動が速くなります。' },
+            { id: 'a2_6', group: 'applied', category: '応用：前線と天気変化', type: 'choice', question: '閉塞前線が形成されると低気圧が衰弱・消滅していく理由は何か。', choices: ['暖かい空気が上空へ押し上げられ、地表付近の温度差（位置エネルギー）がなくなるから', '海水温が100℃になるから', 'コリオリの力が消えるから', '高気圧と合体するから'], answer: '暖かい空気が上空へ押し上げられ、地表付近の温度差（位置エネルギー）がなくなるから', explanation: 'エネルギー源である温度差が失われるためです。' },
+            { id: 'a2_7', group: 'applied', category: '応用：前線と天気変化', type: 'ox', question: '台風（熱帯低気圧）は、中心付近が均一な暖かい空気でできているため、前線を伴わない。', answer: '〇', explanation: '正しい。熱帯低気圧は前線を伴いません。' },
+            { id: 'a2_8', group: 'applied', category: '応用：前線と天気変化', type: 'choice', question: '気温が急低下し強い雨が1時間降り、風向が南南西から北西へ急変したときに通過したのは何か。', choices: ['寒冷前線', '温暖前線', '移動性高気圧', '太平洋高気圧'], answer: '寒冷前線', explanation: '急な気温低下と風向急変は寒冷前線の特徴です。' },
+            { id: 'a2_9', group: 'applied', category: '応用：前線と天気変化', type: 'choice', question: '温暖前線と寒冷前線の降雨域について正しいものはどれか。', choices: ['温暖前線は前方の寒気側、寒冷前線は後方の寒気側に主に降る', 'どちらも前方の暖気側', 'どちらも暖気側', '温暖前線は暖気側'], answer: '温暖前線は前方の寒気側、寒冷前線は後方の寒気側に主に降る', explanation: '雨は常に前線面がある寒気側に広がります。' },
+            { id: 'a2_10', group: 'applied', category: '応用：前線と天気変化', type: 'text', question: '寒気と暖気の境目が波動状に曲がったとき、その頂点に発生する低気圧を何というか。（漢字5文字）', answer: '温帯低気圧', accept: ['温帯低気圧'], explanation: '波動の頂点に温帯低気圧が発生します。' },
+            { id: 'a2_11', group: 'applied', category: '応用：前線と天気変化', type: 'choice', question: '台風の進路予想図に描かれる「予報円」が意味するものはどれか。', choices: ['その時刻に台風の中心が到達すると予想される範囲（確率70％の円）', '暴風域となる範囲', '大雨が降る範囲', '台風の目の大きさ'], answer: 'その時刻に台風の中心が到達すると予想される範囲（確率70％の円）', explanation: '中心が到達する位置の誤差範囲（確率70％）です。' },
+            { id: 'a2_12', group: 'applied', category: '応用：前線と天気変化', type: 'choice', question: '台風が上陸すると急速に勢力が衰える主な2つの理由は何か。', choices: ['水蒸気の供給（潜熱）が絶たれることと、地面との摩擦が大きくなること', '陸上の気温が高すぎるから', 'コリオリの力が消えるから', '偏西風が逆向きだから'], answer: '水蒸気の供給（潜熱）が絶たれることと、地面との摩擦が大きくなること', explanation: '潜熱の遮断と地形摩擦が衰退の理由です。' },
+            { id: 'a2_13', group: 'applied', category: '応用：前線と天気変化', type: 'choice', question: '北半球の台風が真北へ進むとき、真東のA地点と真西のB地点ではどちらが危険半円に入るか。', choices: ['A地点（東側）が危険半円に入り、強い南風が吹く', 'B地点が危険半円', 'A地点で北風', 'B地点で南風'], answer: 'A地点（東側）が危険半円に入り、強い南風が吹く', explanation: '進行方向右側の東側（A地点）が危険半円で南風が強まります。' },
+            { id: 'a2_14', group: 'applied', category: '応用：前線と天気変化', type: 'ox', question: '気象観測において、北東の風とは「南西から北東へ向かって吹く風」のことである。', answer: '×', explanation: '誤り。風向は吹いて「くる」方向なので北東から南西方向です。' },
+            { id: 'a2_15', group: 'applied', category: '応用：前線と天気変化', type: 'choice', question: '風向や風速の公式データとして用いられるのは何分間の平均値か。', choices: ['10分間平均', '1分間平均', '1時間平均', '24時間平均'], answer: '10分間平均', explanation: '観測時刻前10分間の平均値を用います。' },
+
+            // --- 応用サブ3：日本の季節・地形・防災（15問） ---
+            { id: 'a3_1', group: 'applied', category: '応用：日本の季節と地形', type: 'choice', question: '冬型の気圧配置のとき、日本海側で雪が続き太平洋側で乾燥した晴天（からっ風）になる理由は何か。', choices: ['山脈を越える際に水蒸気を雨雪として落とし、下降気流となって乾いた空気が吹き降りるから', '東風が吹くから', 'シベリア気団が届かないから', '太平洋上で下降気流だから'], answer: '山脈を越える際に水蒸気を雨雪として落とし、下降気流となって乾いた空気が吹き降りるから', explanation: '山を越えた空気は乾燥した下降気流となり太平洋側で晴天をもたらします。' },
+            { id: 'a3_2', group: 'applied', category: '応用：日本の季節と地形', type: 'choice', question: '冬の衛星画像で日本海に見られる「筋状の雲」が北西から南東へ並ぶ理由は何か。', choices: ['北西の季節風の向きに沿っている・冷たい空気が暖かい海面から水蒸気と熱を得て対流が始まるのに距離が必要だから', '偏西風が南東だから', '海流の向きだから', '台風の跡だから'], answer: '北西の季節風の向きに沿っている・冷たい空気が暖かい海面から水蒸気と熱を得て対流が始まるのに距離が必要だから', explanation: '季節風が海面から熱と水蒸気を受け取り、風向に沿って筋状の雲が発達します。' },
+            { id: 'a3_3', group: 'applied', category: '応用：日本の季節と地形', type: 'choice', question: '冬に太平洋側へ乾いた風が吹き抜けた後、さらに太平洋の海上へ抜けると再び雲が発生する理由は何か。', choices: ['暖かい太平洋の海面から再び水蒸気と熱の補給を受けるから', 'オホーツク海気団とぶつかるから', '気圧が急上昇するから', '偏西風が止まるから'], answer: '暖かい太平洋の海面から再び水蒸気と熱の補給を受けるから', explanation: '暖かい太平洋上で再び海面から水蒸気を受け取り積雲を形成します。' },
+            { id: 'a3_4', group: 'applied', category: '応用：日本の季節と地形', type: 'choice', question: '夏に太平洋高気圧が日本付近まで北上する根本的な天文学的原因は何か。', choices: ['地球の地軸が公転面に対して約23.4°傾いて公転しているため、夏は北半球の日射量が増えるから', '夏は太陽に近くなるから', '自転速度が速いから', '月の引力だから'], answer: '地球の地軸が公転面に対して約23.4°傾いて公転しているため、夏は北半球の日射量が増えるから', explanation: '地軸の傾きにより夏は北半球の日射量が増え気団が北上します。' },
+            { id: 'a3_5', group: 'applied', category: '応用：日本の季節と地形', type: 'choice', question: '埼玉県熊谷市などで夏に40℃近い最高気温が記録されるとき重なりやすい2つの要因は何か。', choices: ['ヒートアイランド現象と、山脈を越えるフェーン現象', 'シベリア気団と放射冷却', 'オホーツク海のやませと梅雨前線', '高潮と寒冷前線'], answer: 'ヒートアイランド現象と、山脈を越えるフェーン現象', explanation: '都市熱の運搬（ヒートアイランド）とフェーン現象が重なると高温になります。' },
+            { id: 'a3_6', group: 'applied', category: '応用：日本の季節と地形', type: 'choice', question: '梅雨の時期に梅雨前線が北上し7月後半に梅雨明けとなるメカニズムはどれか。', choices: ['小笠原気団（太平洋高気圧）の勢力が強まり、オホーツク海気団を押し上げて日本列島をおおうから', 'シベリア気団が押し戻すから', 'オホーツク海気団が消滅するから', '台風が吸収するから'], answer: '小笠原気団（太平洋高気圧）の勢力が強まり、オホーツク海気団を押し上げて日本列島をおおうから', explanation: '太平洋高気圧の勢力拡大により梅雨前線が北上し梅雨明けとなります。' },
+            { id: 'a3_7', group: 'applied', category: '応用：日本の季節と地形', type: 'choice', question: '秋雨の時期に秋雨前線が南下していく理由として正しいものはどれか。', choices: ['夏の太平洋高気圧の勢力が弱まって南下し、北の冷たい気団が張り出してくるから', '太平洋高気圧がさらに北上するから', '梅雨前線が戻るから', '移動性高気圧が停滞するから'], answer: '夏の太平洋高気圧の勢力が弱まって南下し、北の冷たい気団が張り出してくるから', explanation: '太平洋高気圧の衰退に伴い前線が南下します。' },
+            { id: 'a3_8', group: 'applied', category: '応用：日本の季節と地形', type: 'choice', question: '春や秋に大陸から移動してくる移動性高気圧の東側にある日本付近の天気の特徴はどれか。', choices: ['高気圧が近づくときは北寄りの風で晴れ、東へ抜けると南寄りになり次の低気圧が近づく', '常に暴風雪', '中心で激しい雷雨', '1ヶ月雲なし'], answer: '高気圧が近づくときは北寄りの風で晴れ、東へ抜けると南寄りになり次の低気圧が近づく', explanation: '移動性高気圧の通過に伴い風向が変わり低気圧が近づきます。' },
+            { id: 'a3_9', group: 'applied', category: '応用：日本の季節と地形', type: 'text', question: '春や秋に中国・揚子江流域から移動してくる温暖・乾燥な気団を何というか。（漢字4文字）', answer: '揚子江気団', accept: ['揚子江気団', '揚子江'], explanation: '揚子江気団は春や秋に移動性高気圧としてやってきます。' },
+            { id: 'a3_10', group: 'applied', category: '応用：日本の季節と地形', type: 'choice', question: '冬型の気圧配置が強まるとき、天気図に見られる特徴的な等圧線の模様はどれか。', choices: ['日本海側から太平洋側へ南北に走る縦じま模様の等圧線', '同心円状が1つ', '東西に水平', '等圧線なし'], answer: '日本海側から太平洋側へ南北に走る縦じま模様の等圧線', explanation: '西高東低の冬型では南北の縦じま模様になります。' },
+            { id: 'a3_11', group: 'applied', category: '応用：日本の季節と地形', type: 'choice', question: '太平洋高気圧におおわれた真夏の気圧配置は別名何と呼ばれるか。', choices: ['南高北低（くじら型）', '西高東低', '東高西低', '北高南低'], answer: '南高北低（くじら型）', explanation: '夏型は南高北低（くじら型）と呼ばれます。' },
+            { id: 'a3_12', group: 'applied', category: '応用：日本の季節と地形', type: 'choice', question: '伊勢湾台風などで甚大な被害を出した高潮が、内湾で特に大きくなる地形的理由は何か。', choices: ['南に向かって開いたラッパ状の湾の奥に南寄りの暴風が吹き込み、海水がせり上がるから', '入り口が氷でふさがれているから', '深さが1000m以上だから', '北風が海水を押し出すから'], answer: '南に向かって開いたラッパ状の湾の奥に南寄りの暴風が吹き込み、海水がせり上がるから', explanation: 'ラッパ状の湾の奥へ暴風で海水が吹き寄せられ海面が急上昇します。' },
+            { id: 'a3_13', group: 'applied', category: '応用：日本の季節と地形', type: 'choice', question: '赤道付近の低圧帯と緯度30度付近の高圧帯の間を循環する大気循環を何というか。', choices: ['ハドレー循環', 'フェレル循環', '極循環', '海陸風循環'], answer: 'ハドレー循環', explanation: '赤道と緯度30度間の循環はハドレー循環です。' },
+            { id: 'a3_14', group: 'applied', category: '応用：日本の季節と地形', type: 'ox', question: '季節風（モンスーン）は、夏は海から大陸へ、冬は大陸から海へ吹く。これは比熱の違いによるものである。', answer: '〇', explanation: '正しい。比熱の違いによる温度差が季節風を生みます。' },
+            { id: 'a3_15', group: 'applied', category: '応用：日本の季節と地形', type: 'choice', question: '線状降水帯が発生するために下層へ流入することが不可欠なものは何か。', choices: ['暖かく非常に湿った空気（水蒸気）が次々と連続して流入すること', '冷たく乾いた空気の下降', 'オゾンの流入', '高気圧の停滞'], answer: '暖かく非常に湿った空気（水蒸気）が次々と連続して流入すること', explanation: '暖湿気が連続して流れ込むことで線状降水帯が維持されます。' },
+
+            // --- 応用サブ4：地球環境・化学・資料読解（15問） ---
+            { id: 'a4_1', group: 'applied', category: '応用：地球環境と化学・資料', type: 'choice', question: 'CO2濃度のグラフに見られる「1年周期のノコギリ状の増減」の主な原因はどれか。', choices: ['陸地面積の広い北半球で、春〜夏に植物の光合成が活発になりCO2を吸収し、秋〜冬は呼吸が上回るから', '夏は工場がすべて停止するから', '冬は海水が凍るから', '夏は太陽からCO2が降るから'], answer: '陸地面積の広い北半球で、春〜夏に植物の光合成が活発になりCO2を吸収し、秋〜冬は呼吸が上回るから', explanation: '北半球の植物の光合成と呼吸の季節変化によるものです。' },
+            { id: 'a4_2', group: 'applied', category: '応用：地球環境と化学・資料', type: 'choice', question: '地球温暖化で海水温が上がると、大気中の二酸化炭素濃度に対してどのような悪循環が生じるか。', choices: ['気体は水温が高いほど水に溶けにくくなるため、海水に溶けていたCO2が大気へ放出され温暖化が加速する', '海水がCO2を無限に吸収する', '海水からフロンが発生する', '塩分がすべて蒸発する'], answer: '気体は水温が高いほど水に溶けにくくなるため、海水に溶けていたCO2が大気へ放出され温暖化が加速する', explanation: '水温上昇により海水中のCO2が放出され温暖化がさらに加速します。' },
+            { id: 'a4_3', group: 'applied', category: '応用：地球環境と化学・資料', type: 'choice', question: '南極上空のオゾンホールが「南極の春（9〜10月）」に最も大きくなる理由は何か。', choices: ['冬の間に極渦の中でできた極成層圏雲の表面で塩素化合物が蓄積され、春になって紫外線が当たり始めると一気に塩素原子が放出されるから', '春にエアコンが多用されるから', '春だけオゾン層がないから', '秋から冬は太陽が24時間だから'], answer: '冬の間に極渦の中でできた極成層圏雲の表面で塩素化合物が蓄積され、春になって紫外線が当たり始めると一気に塩素原子が放出されるから', explanation: '冬に蓄積された塩素が春の紫外線で活性化しオゾンを破壊するためです。' },
+            { id: 'a4_4', group: 'applied', category: '応用：地球環境と化学・資料', type: 'choice', question: '成層圏で塩素原子がオゾンを破壊する際、わずかなフロンで大量のオゾンが破壊される理由は何か。', choices: ['塩素原子がオゾンを破壊した後、再び元の塩素原子に戻って何度も繰り返しオゾンを破壊する（触媒作用）から', '塩素1個がオゾン100万個と結晶になるから', '核分裂するから', 'オゾンがフロンに変わるから'], answer: '塩素原子がオゾンを破壊した後、再び元の塩素原子に戻って何度も繰り返しオゾンを破壊する（触媒作用）から', explanation: '塩素原子は触媒として繰り返しオゾンを破壊し続けます。' },
+            { id: 'a4_5', group: 'applied', category: '応用：地球環境と化学・資料', type: 'choice', question: '酸性雨の生成において、大気中の水や酸素と反応してできる2つの強酸の組み合わせはどれか。', choices: ['硫酸（H2SO4）と硝酸（HNO3）', '塩酸と炭酸', '酢酸とリン酸', '水酸化ナトリウムとアンモニア'], answer: '硫酸（H2SO4）と硝酸（HNO3）', explanation: 'SOxから硫酸、NOxから硝酸が生成されます。' },
+            { id: 'a4_6', group: 'applied', category: '応用：地球環境と化学・資料', type: 'choice', question: '酸性雨が植物を枯らす原因として、土壌にどのような変化が起きるか。', choices: ['土壌が酸性化し、養分が流出し、有害なアルミニウムイオンが溶け出して根を傷めるから', 'pHが12以上の強アルカリになるから', '砂漠に変わるから', '葉が溶けてなくなるから'], answer: '土壌が酸性化し、養分が流出し、有害なアルミニウムイオンが溶け出して根を傷めるから', explanation: '土壌酸性化とアルミニウム溶出が根を傷つけ立ち枯れさせます。' },
+            { id: 'a4_7', group: 'applied', category: '応用：地球環境と化学・資料', type: 'choice', question: '酸性雨で大理石などの石造建築物が溶ける理由は何か。', choices: ['大理石の主成分である炭酸カルシウムが酸と反応して溶けるから', '光合成をするから', '100℃の熱湯だから', 'フロンが含まれるから'], answer: '大理石の主成分である炭酸カルシウムが酸と反応して溶けるから', explanation: '炭酸カルシウムが酸によって化学的に溶解します。' },
+            { id: 'a4_8', group: 'applied', category: '応用：地球環境と化学・資料', type: 'ox', question: '日本は周囲が海で水の循環が良く、土壌の中和能力も比較的高いため、ヨーロッパなどに比べると酸性雨による深刻な森林被害は比較的少ない。', answer: '〇', explanation: '正しい。日本の環境特性により被害は比較的抑えられています。' },
+            { id: 'a4_9', group: 'applied', category: '応用：地球環境と化学・資料', type: 'calc', question: '世界の平均地上気温は1850年〜2012年の約160年間で約何℃上昇したとされているか。', answer: '0.85', accept: ['0.85', '0.85℃'], explanation: 'IPCC報告書等で約0.85℃の上昇が示されています。' },
+            { id: 'a4_10', group: 'applied', category: '応用：地球環境と化学・資料', type: 'choice', question: '地球温暖化の原因に関する科学的視点としてプリントに挙げられている内容はどれか。', choices: ['二酸化炭素増加だけが現在の地球温暖化の唯一の原因と断定できる直接的証拠はまだ完全ではない（太陽活動や自然変動なども研究されている）', 'CO2は温室効果を一切持たない', '1850年以降気温は上昇していない', '森林伐採は影響しない'], answer: '二酸化炭素増加だけが現在の地球温暖化の唯一の原因と断定できる直接的証拠はまだ完全ではない（太陽活動や自然変動なども研究されている）', explanation: '他の自然要因の可能性も含めた科学的検証の視点も記載されています。' },
+            { id: 'a4_11', group: 'applied', category: '応用：地球環境と化学・資料', type: 'choice', question: 'ヒートアイランド現象の対策として効果的でないものはどれか。', choices: ['都心部の緑地を減らして全面を黒いアスファルトで舗装する', '屋上緑化や壁面緑化を推進する', '保水性舗装や打ち水で気化熱を利用する', '海風が通り抜ける風の道をつくる'], answer: '都心部の緑地を減らして全面を黒いアスファルトで舗装する', explanation: '緑地減少とアスファルト舗装はヒートアイランドを悪化させます。' },
+            { id: 'a4_12', group: 'applied', category: '応用：地球環境と化学・資料', type: 'choice', question: 'pH5.6の通常の雨と、pH4.6の酸性雨を比較したとき、pH4.6の雨は水素イオン濃度が何倍か。', choices: ['10倍', '2倍', '100倍', '1.2倍'], answer: '10倍', explanation: 'pHが1下がると水素イオン濃度は10倍になります。' },
+            { id: 'a4_13', group: 'applied', category: '応用：地球環境と化学・資料', type: 'choice', question: 'モントリオール議定書以降に使われるようになった代替フロンに関する記述として正しいものはどれか。', choices: ['塩素を含まないためオゾン層は破壊しないが、非常に強い温室効果を持つため削減対象となっている', 'オゾン層をさらに破壊する', '温室効果はない', '光合成を促進する'], answer: '塩素を含まないためオゾン層は破壊しないが、非常に強い温室効果を持つため削減対象となっている', explanation: 'オゾン層は破壊しませんが強力な温室効果を持ちます。' },
+            { id: 'a4_14', group: 'applied', category: '応用：地球環境と化学・資料', type: 'choice', question: '化石燃料の大量消費が引き起こす環境問題の組み合わせとして最も適切なものはどれか。', choices: ['二酸化炭素増加による地球温暖化と、SOx・NOx排出による酸性雨', 'フロンによるオゾンホールのみ', '津波と地震', '太陽黒点'], answer: '二酸化炭素増加による地球温暖化と、SOx・NOx排出による酸性雨', explanation: '化石燃料の燃焼は地球温暖化と酸性雨の両方の主な原因です。' },
+            { id: 'a4_15', group: 'applied', category: '応用：地球環境と化学・資料', type: 'text', question: '夜間になっても熱が放出されず、最低気温が25℃を下回らない夜を何というか。（漢字3文字）', answer: '熱帯夜', accept: ['熱帯夜'], explanation: '最低気温25℃以上の夜は熱帯夜と呼ばれます。' }
+        ];
+
+        // QUESTIONS配列を一般＋応用に統合（全162問）
+        const ALL_QUESTIONS = [...QUESTIONS, ...APPLIED_QUESTIONS];
+
+        // カテゴリ定義
+        const GENERAL_CATEGORIES = [
+            { id: '高気圧と低気圧', title: '1. 高気圧と低気圧・風', desc: '気流の向き、コリオリの力、等圧線の読み方（20問）', icon: '🌀' },
+            { id: '温帯低気圧と前線', title: '2. 温帯低気圧と前線', desc: '4種の前線構造、雲の種類、通過時の変化（20問）', icon: '🌦️' },
+            { id: '台風と気象観測', title: '3. 台風・気象観測・天気記号', desc: '台風の発達と進路、危険半円、天気記号5種（22問）', icon: '📡' },
+            { id: '日本の季節と気象災害', title: '4. 日本の四季と気象災害', desc: '4つの気団、冬型・梅雨・夏型、線状降水帯・高潮（20問）', icon: '🗾' },
+            { id: '地球環境と人間活動', title: '5. 地球環境と人間活動', desc: 'ヒートアイランド、温暖化、オゾン層破壊、酸性雨（20問）', icon: '🌍' }
+        ];
+
+        const APPLIED_CATEGORIES = [
+            { id: 'applied_all', title: '応用問題 全60問 総合演習', desc: '全4分野の応用問題（計算・前線考察・季節地形・環境資料）を網羅した全60問', icon: '🔥', count: 60 },
+            { id: '応用：計算・物理考察', title: '応用①：気象計算・物理考察', desc: '気温減率・フェーン現象・湿度・飽和水蒸気量・等圧線・高潮計算（15問）', icon: '🧮', count: 15 },
+            { id: '応用：前線と天気変化', title: '応用②：前線通過・台風進路考察', desc: '低気圧の南北通過と風向変化、閉塞の仕組み、予報円と危険半円（15問）', icon: '⛈️', count: 15 },
+            { id: '応用：日本の季節と地形', title: '応用③：日本の四季・地形・防災', desc: '日本海側の豪雪と太平洋側のからっ風、熊谷の猛暑、高潮の地形要因（15問）', icon: '🏔️', count: 15 },
+            { id: '応用：地球環境と化学・資料', title: '応用④：地球環境・化学・資料読解', desc: 'CO2濃度の季節変動、オゾン破壊サイクル、酸性雨の化学とpH計算（15問）', icon: '🧪', count: 15 }
+        ];
+
+        // ==========================================
+        // 状態管理（LocalStorage連携）
+        // ==========================================
+        let state = {
+            masteredIds: JSON.parse(localStorage.getItem('es_mastered_v2') || '[]'),
+            reviewIds: JSON.parse(localStorage.getItem('es_review_v2') || '[]'),
+            darkMode: localStorage.getItem('es_dark_v2') === 'true'
+        };
+
+        let currentQuiz = {
+            title: '',
+            questions: [],
+            index: 0,
+            score: 0,
+            mistakes: [],
+            answered: false
+        };
+
+        let pendingNavigation = null;
+
+        // 初期化
+        function init() {
+            if (state.darkMode) {
+                document.documentElement.classList.add('dark');
+            }
+            renderHome();
+        }
+
+        function saveState() {
+            localStorage.setItem('es_mastered_v2', JSON.stringify(state.masteredIds));
+            localStorage.setItem('es_review_v2', JSON.stringify(state.reviewIds));
+            localStorage.setItem('es_dark_v2', state.darkMode);
+            updateBadges();
+        }
+
+        function toggleDarkMode() {
+            state.darkMode = !state.darkMode;
+            document.documentElement.classList.toggle('dark', state.darkMode);
+            saveState();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2400);
+        }
+
+        // ==========================================
+        // 確認ダイアログ付き画面遷移システム
+        // ==========================================
+        function confirmAndNavigate(destination) {
+            const quizView = document.getElementById('quiz-view');
+            // クイズ演習中（かつ結果画面でない状態）であれば確認モーダルを表示
+            if (!quizView.classList.contains('hidden')) {
+                pendingNavigation = destination;
+                openConfirmModal();
+            } else {
+                executeNavigation(destination);
+            }
+        }
+
+        function openConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            const box = document.getElementById('confirm-modal-box');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                box.classList.remove('scale-95');
+                box.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeConfirmModal(proceed) {
+            const modal = document.getElementById('confirm-modal');
+            const box = document.getElementById('confirm-modal-box');
+            modal.classList.add('opacity-0');
+            box.classList.remove('scale-100');
+            box.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                if (proceed && pendingNavigation) {
+                    executeNavigation(pendingNavigation);
+                }
+                pendingNavigation = null;
+            }, 200);
+        }
+
+        function executeNavigation(destination) {
+            if (destination === 'home') {
+                goHome();
+            } else if (destination === 'review') {
+                startReviewMode();
+            }
+        }
+
+        // ==========================================
+        // ホーム画面の描画
+        // ==========================================
+        function updateBadges() {
+            document.getElementById('review-badge').textContent = state.reviewIds.length;
+            const total = ALL_QUESTIONS.length;
+            const mastered = state.masteredIds.length;
+            document.getElementById('total-questions-count').textContent = total;
+            document.getElementById('total-mastered').textContent = mastered;
+            const pct = Math.round((mastered / total) * 100);
+            document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+        }
+
+        function renderHome() {
+            updateBadges();
+
+            // 一般カテゴリ描画
+            const genGrid = document.getElementById('general-categories-grid');
+            genGrid.innerHTML = GENERAL_CATEGORIES.map(cat => {
+                const catQs = QUESTIONS.filter(q => q.category === cat.id);
+                const doneCount = catQs.filter(q => state.masteredIds.includes(q.id)).length;
+                const pct = Math.round((doneCount / catQs.length) * 100);
+
+                return `
+                <div onclick="startCategoryQuiz('${cat.id}')" class="group cursor-pointer bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-500 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-2xl">${cat.icon}</span>
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+                                ${doneCount} / ${catQs.length} 問
+                            </span>
+                        </div>
+                        <h4 class="font-bold text-base mb-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">${cat.title}</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">${cat.desc}</p>
+                    </div>
+                    <div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-1.5 overflow-hidden">
+                        <div class="bg-blue-600 h-1.5 rounded-full transition-all" style="width: ${pct}%"></div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            // 応用カテゴリ描画
+            const appGrid = document.getElementById('applied-categories-grid');
+            appGrid.innerHTML = APPLIED_CATEGORIES.map((cat, idx) => {
+                const catQs = cat.id === 'applied_all'
+                    ? APPLIED_QUESTIONS
+                    : APPLIED_QUESTIONS.filter(q => q.category === cat.id);
+                const doneCount = catQs.filter(q => state.masteredIds.includes(q.id)).length;
+                const pct = Math.round((doneCount / catQs.length) * 100);
+                const isMain = idx === 0;
+
+                return `
+                <div onclick="startCategoryQuiz('${cat.id}')" class="group cursor-pointer ${isMain ? 'sm:col-span-2 bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-indigo-950/50 dark:to-slate-800 border-indigo-200 dark:border-indigo-800' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700'} rounded-2xl p-5 border hover:border-indigo-500 dark:hover:border-indigo-400 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-2xl">${cat.icon}</span>
+                                ${isMain ? '<span class="px-2 py-0.5 text-[11px] font-bold bg-indigo-600 text-white rounded-md">全60問収録</span>' : ''}
+                            </div>
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/80 dark:bg-slate-700 text-indigo-700 dark:text-indigo-300">
+                                ${doneCount} / ${catQs.length} 問達成
+                            </span>
+                        </div>
+                        <h4 class="font-bold text-base mb-1 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">${cat.title}</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">${cat.desc}</p>
+                    </div>
+                    <div class="w-full bg-slate-200/70 dark:bg-slate-700 rounded-full h-1.5 overflow-hidden">
+                        <div class="bg-indigo-600 h-1.5 rounded-full transition-all" style="width: ${pct}%"></div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function goHome() {
+            document.getElementById('quiz-view').classList.add('hidden');
+            document.getElementById('result-view').classList.add('hidden');
+            document.getElementById('home-view').classList.remove('hidden');
+            renderHome();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetProgress() {
+            state.masteredIds = [];
+            state.reviewIds = [];
+            saveState();
+            renderHome();
+            showToast('学習履歴と復習リストをリセットしました');
+        }
+
+        // ==========================================
+        // クイズ開始ロジック
+        // ==========================================
+        function shuffle(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function startCategoryQuiz(catId) {
+            let selected = [];
+            let title = '';
+
+            if (catId === 'general_all') {
+                selected = QUESTIONS;
+                title = '一般問題 全102問';
+            } else if (catId === 'applied_all') {
+                selected = APPLIED_QUESTIONS;
+                title = '応用問題 全60問';
+            } else if (catId.startsWith('応用：')) {
+                selected = APPLIED_QUESTIONS.filter(q => q.category === catId);
+                title = catId;
+            } else {
+                selected = QUESTIONS.filter(q => q.category === catId);
+                title = catId;
+            }
+
+            launchQuiz(title, selected);
+        }
+
+        function startMockExam(mode) {
+            const countVal = document.getElementById('exam-count-select').value;
+            let pool = mode === 'applied' ? APPLIED_QUESTIONS : ALL_QUESTIONS;
+            let shuffled = shuffle(pool);
+            let limit = countVal === 'all' ? shuffled.length : parseInt(countVal, 10);
+            let selected = shuffled.slice(0, Math.min(limit, shuffled.length));
+            let title = mode === 'applied' ? `応用力集中テスト (${selected.length}問)` : `総合模擬試験 (${selected.length}問)`;
+            launchQuiz(title, selected);
+        }
+
+        function startRandomAllQuiz() {
+            const countVal = document.getElementById('exam-count-select').value;
+            let shuffled = shuffle(ALL_QUESTIONS);
+            let limit = countVal === 'all' ? shuffled.length : parseInt(countVal, 10);
+            let selected = shuffled.slice(0, Math.min(limit, shuffled.length));
+            launchQuiz(`完全ランダム演習 (${selected.length}問)`, selected);
+        }
+
+        function startReviewMode() {
+            if (state.reviewIds.length === 0) {
+                showToast('現在、要復習リストに問題はありません！');
+                return;
+            }
+            const selected = ALL_QUESTIONS.filter(q => state.reviewIds.includes(q.id));
+            launchQuiz('要復習リスト演習', selected);
+        }
+
+        function launchQuiz(title, questions) {
+            currentQuiz = {
+                title: title,
+                questions: questions,
+                index: 0,
+                score: 0,
+                mistakes: [],
+                answered: false
+            };
+
+            document.getElementById('home-view').classList.add('hidden');
+            document.getElementById('result-view').classList.add('hidden');
+            document.getElementById('quiz-view').classList.remove('hidden');
+            document.getElementById('quiz-mode-badge').textContent = title;
+            document.getElementById('total-q-num').textContent = questions.length;
+
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // 問題表示と回答判定
+        // ==========================================
+        function getTypeLabel(type) {
+            switch (type) {
+                case 'choice': return '四択問題';
+                case 'ox': return '〇×問題';
+                case 'calc': return '計算・数値問題';
+                case 'text': return '記述式（短文）';
+                default: return '問題';
+            }
+        }
+
+        function renderQuestion() {
+            const q = currentQuiz.questions[currentQuiz.index];
+            currentQuiz.answered = false;
+
+            document.getElementById('current-q-num').textContent = currentQuiz.index + 1;
+            const pct = ((currentQuiz.index + 1) / currentQuiz.questions.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+            document.getElementById('q-category-tag').textContent = q.category;
+            document.getElementById('q-type-tag').textContent = getTypeLabel(q.type);
+            document.getElementById('q-text').textContent = q.question;
+
+            updateBookmarkButton(q.id);
+
+            // ビジュアル（SVG）表示
+            const visContainer = document.getElementById('q-visual-container');
+            const visBox = document.getElementById('q-visual');
+            if (q.visual) {
+                visContainer.classList.remove('hidden');
+                visBox.innerHTML = q.visual;
+            } else {
+                visContainer.classList.add('hidden');
+                visBox.innerHTML = '';
+            }
+
+            // 解説エリアを隠す
+            document.getElementById('feedback-area').classList.add('hidden');
+
+            // 回答エリア生成
+            const ansArea = document.getElementById('answer-area');
+            ansArea.innerHTML = '';
+
+            if (q.type === 'choice') {
+                const shuffledChoices = shuffle(q.choices);
+                const labels = ['ア', 'イ', 'ウ', 'エ'];
+                shuffledChoices.forEach((choiceText, i) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'choice-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-400 hover:bg-blue-50/50 dark:hover:bg-slate-700/60 transition flex items-center gap-3 font-medium text-sm sm:text-base';
+                    btn.innerHTML = `
+                        <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center shrink-0">${labels[i]}</span>
+                        <span>${choiceText}</span>
+                    `;
+                    btn.onclick = () => submitAnswer(choiceText, btn);
+                    ansArea.appendChild(btn);
+                });
+            } else if (q.type === 'ox') {
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-2 gap-4 pt-2';
+                ['〇', '×'].forEach(sym => {
+                    const btn = document.createElement('button');
+                    btn.className = 'choice-btn py-6 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-400 hover:bg-blue-50/50 dark:hover:bg-slate-700/60 transition flex flex-col items-center justify-center gap-1 font-extrabold text-3xl';
+                    btn.innerHTML = `
+                        <span class="${sym === '〇' ? 'text-rose-500' : 'text-blue-500'}">${sym}</span>
+                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${sym === '〇' ? '正しい' : '誤り'}</span>
+                    `;
+                    btn.onclick = () => submitAnswer(sym, btn);
+                    grid.appendChild(btn);
+                });
+                ansArea.appendChild(grid);
+            } else if (q.type === 'calc' || q.type === 'text') {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'space-y-3 pt-2';
+                const placeholder = q.type === 'calc' ? '数値・答えを入力（例：17.2）' : '答えを入力してください';
+                wrapper.innerHTML = `
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="text-answer-input" placeholder="${placeholder}"
+                            class="flex-1 px-4 py-3.5 rounded-xl border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-base font-semibold focus:outline-none focus:border-blue-500 transition"
+                            onkeydown="if(event.key==='Enter') handleTextSubmit()">
+                        <button id="text-submit-btn" onclick="handleTextSubmit()"
+                            class="px-6 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow transition shrink-0">
+                            回答する
+                        </button>
+                    </div>
+                `;
+                ansArea.appendChild(wrapper);
+                setTimeout(() => {
+                    const inp = document.getElementById('text-answer-input');
+                    if (inp) inp.focus();
+                }, 50);
+            }
+        }
+
+        function normalizeString(str) {
+            return String(str)
+                .trim()
+                .replace(/[！-～]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+                .replace(/\s+/g, '')
+                .toLowerCase();
+        }
+
+        function handleTextSubmit() {
+            const inp = document.getElementById('text-answer-input');
+            if (!inp || !inp.value.trim()) {
+                showToast('答えを入力してください');
+                return;
+            }
+            submitAnswer(inp.value.trim());
+        }
+
+        function submitAnswer(userAns, clickedBtn = null) {
+            if (currentQuiz.answered) return;
+            currentQuiz.answered = true;
+
+            const q = currentQuiz.questions[currentQuiz.index];
+            let isCorrect = false;
+
+            if (q.type === 'choice' || q.type === 'ox') {
+                isCorrect = (userAns === q.answer);
+                document.querySelectorAll('.choice-btn').forEach(btn => {
+                    btn.disabled = true;
+                    btn.classList.remove('hover:border-blue-500', 'hover:bg-blue-50/50');
+                    if (btn.textContent.includes(q.answer)) {
+                        btn.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-900/30', 'dark:border-emerald-500');
+                    }
+                });
+                if (!isCorrect && clickedBtn) {
+                    clickedBtn.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-900/30', 'dark:border-rose-500');
+                }
+            } else {
+                const normUser = normalizeString(userAns);
+                const acceptList = q.accept ? q.accept.map(normalizeString) : [normalizeString(q.answer)];
+                isCorrect = acceptList.includes(normUser);
+
+                const inp = document.getElementById('text-answer-input');
+                const subBtn = document.getElementById('text-submit-btn');
+                if (inp) inp.disabled = true;
+                if (subBtn) subBtn.disabled = true;
+            }
+
+            if (isCorrect) {
+                currentQuiz.score++;
+                if (!state.masteredIds.includes(q.id)) {
+                    state.masteredIds.push(q.id);
+                }
+                state.reviewIds = state.reviewIds.filter(id => id !== q.id);
+            } else {
+                currentQuiz.mistakes.push(q);
+                if (!state.reviewIds.includes(q.id)) {
+                    state.reviewIds.push(q.id);
+                }
+            }
+            saveState();
+            updateBookmarkButton(q.id);
+
+            const fbArea = document.getElementById('feedback-area');
+            const fbBanner = document.getElementById('feedback-banner');
+            const fbIcon = document.getElementById('feedback-icon');
+            const fbTitle = document.getElementById('feedback-title');
+            const fbCorrect = document.getElementById('feedback-correct-answer');
+            const fbExp = document.getElementById('feedback-explanation');
+
+            fbArea.classList.remove('hidden');
+            if (isCorrect) {
+                fbBanner.className = 'p-4 rounded-xl mb-4 flex items-start gap-3 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200';
+                fbIcon.textContent = '〇';
+                fbIcon.className = 'text-xl font-extrabold text-emerald-600 dark:text-emerald-400';
+                fbTitle.textContent = '正解！';
+                fbCorrect.textContent = `解答：${q.answer}`;
+            } else {
+                fbBanner.className = 'p-4 rounded-xl mb-4 flex items-start gap-3 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200';
+                fbIcon.textContent = '×';
+                fbIcon.className = 'text-xl font-extrabold text-rose-600 dark:text-rose-400';
+                fbTitle.textContent = `不正解（あなたの回答：${userAns}）`;
+                fbCorrect.textContent = `正しい解答：${q.answer}`;
+            }
+
+            fbExp.textContent = q.explanation;
+
+            const nextBtn = document.getElementById('next-btn');
+            if (currentQuiz.index === currentQuiz.questions.length - 1) {
+                nextBtn.querySelector('span').textContent = '結果を見る';
+            } else {
+                nextBtn.querySelector('span').textContent = '次の問題へ';
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuiz.index < currentQuiz.questions.length - 1) {
+                currentQuiz.index++;
+                renderQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        // ==========================================
+        // ブックマーク（要復習リスト）操作
+        // ==========================================
+        function updateBookmarkButton(qId) {
+            const isBookmarked = state.reviewIds.includes(qId);
+            const btn = document.getElementById('bookmark-btn');
+            const icon = document.getElementById('bookmark-icon');
+            if (isBookmarked) {
+                icon.textContent = '★';
+                btn.classList.add('bg-amber-50', 'border-amber-400', 'text-amber-700', 'dark:bg-amber-900/40', 'dark:text-amber-300');
+            } else {
+                icon.textContent = '☆';
+                btn.classList.remove('bg-amber-50', 'border-amber-400', 'text-amber-700', 'dark:bg-amber-900/40', 'dark:text-amber-300');
+            }
+        }
+
+        function toggleBookmarkCurrent() {
+            const q = currentQuiz.questions[currentQuiz.index];
+            if (state.reviewIds.includes(q.id)) {
+                state.reviewIds = state.reviewIds.filter(id => id !== q.id);
+                showToast('復習リストから解除しました');
+            } else {
+                state.reviewIds.push(q.id);
+                showToast('復習リストに追加しました');
+            }
+            saveState();
+            updateBookmarkButton(q.id);
+        }
+
+        // ==========================================
+        // 結果画面
+        // ==========================================
+        function showResult() {
+            document.getElementById('quiz-view').classList.add('hidden');
+            document.getElementById('result-view').classList.remove('hidden');
+
+            const total = currentQuiz.questions.length;
+            const score = currentQuiz.score;
+            const pct = Math.round((score / total) * 100);
+
+            document.getElementById('result-subtitle').textContent = currentQuiz.title;
+            document.getElementById('result-score').textContent = score;
+            document.getElementById('result-total').textContent = total;
+            document.getElementById('result-percentage').textContent = `正答率：${pct}%`;
+
+            const mistakeSec = document.getElementById('result-mistakes-section');
+            const mistakeList = document.getElementById('result-mistakes-list');
+            const retryBtn = document.getElementById('retry-mistakes-btn');
+
+            if (currentQuiz.mistakes.length > 0) {
+                mistakeSec.classList.remove('hidden');
+                retryBtn.classList.remove('hidden');
+                mistakeList.innerHTML = currentQuiz.mistakes.map(m => `
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 text-xs">
+                        <div class="font-bold text-slate-700 dark:text-slate-200 mb-1">${m.question}</div>
+                        <div class="text-emerald-600 dark:text-emerald-400 font-semibold">正解：${m.answer}</div>
+                    </div>
+                `).join('');
+            } else {
+                mistakeSec.classList.add('hidden');
+                retryBtn.classList.add('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function retryMistakes() {
+            if (currentQuiz.mistakes.length > 0) {
+                launchQuiz('間違えた問題の再挑戦', [...currentQuiz.mistakes]);
+            }
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
